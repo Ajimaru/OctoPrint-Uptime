@@ -30,15 +30,17 @@ mkdocs serve
 
 ### Translation Management
 
-When working on translations during development, use the repository helper script to manage translations.
-
-To perform a clean translation build that removes stale translation files, run:
+Translations are managed with Babel (`pybabel`) only. Run from the repository root:
 
 ```bash
-FORCE_CLEAN=true ./.development/compile_translations.sh --all
+pybabel extract --sort-output -F babel.cfg -o translations/messages.pot .
+pybabel update -i translations/messages.pot -d translations
+pybabel compile -d translations
+mkdir -p octoprint_uptime/translations
+cp -a translations/* octoprint_uptime/translations/
 ```
 
-If a commit fails due to translations being out of sync, run the compile command above, add the changed PO/MO files, and re-commit.
+If a commit fails due to translations being out of sync, run these commands, add the changed PO/MO files, and re-commit.
 
 Note: the repository's translations pre-commit check is non-destructive; it reports when PO/MO files are out of sync and fails the commit so you can run the update step manually.
 

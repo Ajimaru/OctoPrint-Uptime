@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-08 23:11+0200\n"
+"POT-Creation-Date: 2026-12-01 04:32+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -71,16 +71,16 @@ msgstr ""
 msgid "Enable debug logging (throttled)"
 msgstr ""
 
-#: octoprint_uptime/plugin.py:847
+#: octoprint_uptime/plugin.py:850
 msgid "Error computing OctoPrint uptime"
 msgstr ""
 
-#: octoprint_uptime/plugin.py:805
+#: octoprint_uptime/plugin.py:808
 msgid "Error computing uptime"
 msgstr ""
 
-#: octoprint_uptime/plugin.py:744 octoprint_uptime/plugin.py:753
-#: octoprint_uptime/plugin.py:775
+#: octoprint_uptime/plugin.py:747 octoprint_uptime/plugin.py:756
+#: octoprint_uptime/plugin.py:778
 msgid "Forbidden"
 msgstr ""
 
@@ -144,18 +144,18 @@ msgstr ""
 msgid "Toggle between system and OctoPrint uptime in the navbar"
 msgstr ""
 
-#: octoprint_uptime/plugin.py:241 octoprint_uptime/plugin.py:259
+#: octoprint_uptime/plugin.py:244 octoprint_uptime/plugin.py:262
 #: octoprint_uptime/templates/settings.jinja2:3
 msgid "Uptime"
 msgstr ""
 
-#: octoprint_uptime/plugin.py:698
+#: octoprint_uptime/plugin.py:701
 #, python-format
 msgid "Uptime API requested, result=%s"
 msgstr ""
 
-#: octoprint_uptime/plugin.py:636 octoprint_uptime/plugin.py:653
-#: octoprint_uptime/plugin.py:726 octoprint_uptime/templates/settings.jinja2:6
+#: octoprint_uptime/plugin.py:639 octoprint_uptime/plugin.py:656
+#: octoprint_uptime/plugin.py:729 octoprint_uptime/templates/settings.jinja2:6
 msgid "Uptime could not be determined on this system."
 msgstr ""
 
@@ -185,8 +185,8 @@ msgstr ""
 msgid "When enabled, writes throttled debug logs."
 msgstr ""
 
-#: octoprint_uptime/plugin.py:630 octoprint_uptime/plugin.py:673
-#: octoprint_uptime/plugin.py:707 octoprint_uptime/plugin.py:833
+#: octoprint_uptime/plugin.py:633 octoprint_uptime/plugin.py:676
+#: octoprint_uptime/plugin.py:710 octoprint_uptime/plugin.py:836
 msgid "unknown"
 msgstr ""
 

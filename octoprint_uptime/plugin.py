@@ -13,12 +13,15 @@ import importlib
 import inspect
 import os
 import time
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as _pkg_version
 from typing import Any, Optional
 
+# Version lives in pyproject.toml; read it back from the package metadata.
 try:
-    from ._version import VERSION
-except (ImportError, ModuleNotFoundError):
-    VERSION = "0.0.0"
+    VERSION = _pkg_version("OctoPrint-Uptime")
+except PackageNotFoundError:
+    VERSION = "0.0.0+unknown"
 
 try:
     import flask as _flask

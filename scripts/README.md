@@ -90,10 +90,6 @@ Examples:
 
 - The script writes Markdown to `docs/api/javascript.md` (generated and ignored by default).
 
-## translation_utils.py - shared helpers
-
-This module provides shared utilities for translation management scripts and hooks. It is not intended to be executed directly.
-
 ## win-bash-wrapper.sh - Windows helper
 
 This helper wraps a bash call for Windows environments that need a consistent entry point to the shell scripts.

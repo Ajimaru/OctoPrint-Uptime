@@ -28,10 +28,6 @@ The OctoPrint-Uptime project uses several helper scripts to automate documentati
   - Used by build scripts to ensure consistent behavior across platforms
   - No separate diagram (helper script, used internally by other hooks)
 
-## Translation utilities
-
-- **[translation_utils.py](build-scripts/translation-utils.html)** Shared helpers for translation scripts
-
 ## Git hooks
 
 - **[check_translations_sync.sh](build-scripts/check-translations-sync.html)** Read-only translations sync check

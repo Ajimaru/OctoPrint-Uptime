@@ -161,7 +161,7 @@ Note: For logs and troubleshooting, enable "debug logging" in the plugin setting
 
 - **Original Request**: [Issue 4355](https://github.com/OctoPrint/OctoPrint/issues/4355) by [@Oxize](https://github.com/Oxize) (2021)
 - **Development**: Built following [OctoPrint Plugin Guidelines](https://docs.octoprint.org/en/main/plugins/index.html)
-- **Contributors**: See [AUTHORS.md](AUTHORS.md)
+- **Author and maintainer**: [Ajimaru](https://github.com/Ajimaru)
 
 ## 100% Badge Coverage
 

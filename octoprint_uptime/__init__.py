@@ -6,8 +6,8 @@ This module avoids importing OctoPrint/Flask at import-time so it can be
 packaged and unit-tested without the OctoPrint runtime present.
 """
 
-from ._version import VERSION
 from .plugin import (
+    VERSION,
     OctoprintUptimePlugin,
     format_uptime,
     format_uptime_d,

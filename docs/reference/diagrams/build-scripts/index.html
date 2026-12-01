@@ -15,7 +15,6 @@
                     genDiag["generate-diagrams.sh<br />UML class diagrams"]
                     genJS["generate-jsdocs.sh<br />JS API documentation"]
                     winBash["win-bash-wrapper.sh<br />Windows Git Bash"]
-                    transUtil["translation_utils.py<br />Shared helpers"]
                 end
 
                 subgraph Hooks["Git Hooks"]
@@ -54,13 +53,12 @@
                 hookPrettier -->|uses| winBash
                 hookShellcheck -->|uses| winBash
 
-                hookCheck -->|uses| transUtil
 
                 classDef script fill:#3b82f6,stroke:#1e40af,color:#fff
                 classDef hook fill:#0ea5e9,stroke:#0369a1,color:#fff
                 classDef output fill:#10b981,stroke:#065f46,color:#fff
                 classDef dependency fill:#f59e0b,stroke:#b45309,color:#fff
-                class genDiag,genJS,winBash,transUtil script
+                class genDiag,genJS,winBash script
                 class hookCheck,hookPre,hookPost,hookPrettier,hookShellcheck hook
                 class SVGs,JSDoc output
                 class pyreverse,graphviz,potrace,jsdoc2md dependency
@@ -72,9 +70,6 @@
         </li>
         <li>
             <a href="generate-jsdocs.html"><strong>generate-jsdocs.sh</strong></a>: Generates JavaScript API documentation
-        </li>
-        <li>
-            <a href="translation-utils.html"><strong>translation_utils.py</strong></a>: Shared helpers for translation scripts
         </li>
         <li>
             <a href="check-translations-sync.html"><strong>check_translations_sync.sh</strong></a>: Read-only translations sync check
