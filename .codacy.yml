@@ -1,6 +1,17 @@
 ---
+# Paths Codacy does not analyse; shared by all plugins.
 exclude_paths:
   - "tests/**"
+  - "**/test/**"
+  - "docs/**"
+  - "scripts/**"
+  - "translations/**"
+  - "**/translations/**"
+  - "archive/**"
+  - "3rdPartySoftware/**"
+  - "**/vendor/**"
+  - "**/*.min.js"
+  - "**/*.min.css"
 
 engines:
   eslint:
@@ -14,18 +25,18 @@ engines:
         # Flow type annotations not used in this project
         - "flowtype/require-parameter-type"
         - "flowtype/require-return-type"
-        # Functional programming style — not applicable
+        # Functional programming style, not applicable
         - "fp/no-nil"
-        # ES5 compatibility rules — OctoPrint 1.10+ targets modern browsers
+        # ES5 compatibility rules; OctoPrint targets modern browsers
         - "es-x/no-block-scoped-variables"
         - "es-x/no-arrow-functions"
         - "es-x/no-default-parameters"
         - "es-x/no-trailing-function-commas"
         - "es-x/no-number-isfinite"
-        # TypeScript rules — project uses plain JS with @ts-nocheck intentionally
+        # TypeScript rules; the project is plain JS with @ts-nocheck on purpose
         - "@typescript-eslint/ban-ts-comment"
         - "@typescript-eslint/no-redeclare"
-        # unicorn — not adopted in this project
+        # unicorn is not adopted in this project
         - "unicorn/consistent-function-scoping"
   biome:
     enabled: true

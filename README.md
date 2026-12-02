@@ -174,10 +174,7 @@ Summary: this project exposes many status and quality badges (CI, linting, cover
 ### 🏗️ 1. Build & Test Status
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-Uptime/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/actions/workflows/ci.yml?query=branch%3Amain)
-[![i18n](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-Uptime/i18n.yml?branch=main&label=i18n&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/actions/workflows/i18n.yml?query=branch%3Amain)
-[![Lint](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-Uptime/lint.yml?branch=main&label=Lint&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/actions/workflows/lint.yml?query=branch%3Amain)
 [![Docs workflow](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-Uptime/docs.yml?branch=main&label=Docs&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/actions/workflows/docs.yml?query=branch%3Amain)
-[![Bandit SARIF](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-Uptime/bandit-sarif.yml?branch=main&label=Bandit+SARIF&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/actions/workflows/bandit-sarif.yml?query=branch%3Amain)
 
 ### 🧪 2. Code Quality & Formatting
 
