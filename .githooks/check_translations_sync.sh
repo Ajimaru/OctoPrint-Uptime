@@ -3,8 +3,9 @@
 # Pre-commit hook: keep translation catalogs in sync, automatically.
 #
 # This hook is fully self-contained: it inlines the pybabel
-# extract/update/compile steps (mirroring .github/workflows/i18n.yml) so it
-# works in a fresh clone without depending on any untracked helper script.
+# extract/update/compile steps (mirroring the Translations job in
+# .github/workflows/ci.yml) so it works in a fresh clone without depending on
+# any untracked helper script.
 #
 # Behavior:
 #  - Re-extracts the POT from the current sources, updates the PO files (with

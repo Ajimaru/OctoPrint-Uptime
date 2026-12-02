@@ -10,7 +10,7 @@ OctoPrint-Uptime is a plugin for OctoPrint that displays both system and OctoPri
 
 ### Prerequisites
 
-- OctoPrint 1.10.0+ (Python 3.9+)
+- OctoPrint 1.10.0+ (Python 3.9 to 3.15)
 - Runtime dependency compatibility: `psutil>=5.9.8,<8` (covers OctoPrint 1.10.x and newer)
 - Node.js 20+ (for frontend development)
 - mkdocs (for documentation)
@@ -60,7 +60,7 @@ OctoPrint-Uptime is a plugin for OctoPrint that displays both system and OctoPri
 
 ### Requirements
 
-- **Python 3.9+** (for development, linting, and building)
+- **Python 3.9 to 3.15** (for development, linting, and building)
 - **Node.js 20+** (for frontend development)
 - **python3-venv** (or equivalent virtual environment tool)
 

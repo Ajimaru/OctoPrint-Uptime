@@ -1,13 +1,23 @@
-# Pull Request
+## What does this change?
 
-<!-- English only: please write PR descriptions and discussions in English. -->
+<!-- A short description of the change. If a linked issue already covers it, just link it. -->
 
-- What does this change do?
+Closes #
+
+## Type of change
+
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Documentation
+- [ ] Refactoring / maintenance
+- [ ] CI
+
+## How was it tested?
+
+<!-- Which OctoPrint version, which host OS, and what you checked. -->
 
 ## Checklist
 
-- [ ] Public-facing text is in English
-- [ ] Tests pass (`pytest`)
-- [ ] Lint/formatting passes (`pre-commit run --all-files`)
-- [ ] Docs updated (if needed)
-- [ ] Workflow changes (if any) keep least-privilege `permissions:` and avoid `pull_request_target` unless strictly necessary
+- [ ] Existing settings keep working, or the change explains what users need to do
+- [ ] README and docs updated, if the change affects them
+- [ ] Translations updated with `pybabel` (extract, update, compile), if UI strings changed

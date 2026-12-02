@@ -17,10 +17,7 @@ venv/
 .venv/
 venv-docs/
 .venv-docs/
-.venv-octoprint-*/
 .cache/
-.octoprint-master/
-.octoprint-devel/
 
 # === Python Generated ===
 *.pyc
@@ -60,7 +57,6 @@ codacy-trivy-args.sarif
 codacy-trivy-ignore.sarif
 
 # === Development-Only Folders ===
-.development/
 .drafts/
 .local/
 .notes/
@@ -84,4 +80,3 @@ docs/reference/diagrams/*.svg
 
 # === Documentation Build Output ===
 site/
-.development/bumpversion.toml
