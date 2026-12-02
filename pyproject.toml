@@ -51,36 +51,11 @@ Issues = "https://github.com/Ajimaru/OctoPrint-Uptime/issues"
 [project.optional-dependencies]
 develop = [
     "Babel>=2.17.0",
-    "bandit-sarif-formatter",
-    "black>=24.0.0",
     "build",
-    "flake8>=7.0.0",
     "flask>=2.3.2",
-    "isort>=5,<10",
     "mock",
     "polib",
     "pre-commit>=3.0.0",
-    "pylint>=3.3.9",
     "pytest>=8.4.2",
     "pytest-cov>=7.1.0",
-    "ruff>=0.15.17",
 ]
-
-[tool.black]
-line-length = 88
-target-version = ["py39", "py310", "py311", "py312"]
-
-[tool.ruff.lint.pydocstyle]
-# Use Google docstring style ("Args:", "Returns:", "Yields:" with colon).
-# This silences NumPy-style-only checks (D212, D406, D407, D413) that
-# otherwise conflict with the Google convention used across this codebase.
-convention = "google"
-
-[tool.pydocstyle]
-# Mirror the ruff convention so Prospector/Codacy (which run pydocstyle
-# directly) accept Google-style "Args:"/"Yields:" sections instead of
-# demanding NumPy-style underlines.
-convention = "google"
-# Explicitly disable the four NumPy-style-only checks in case the
-# convention key is ignored by the tool version in use.
-add-ignore = "D212,D406,D407,D413"

@@ -286,7 +286,7 @@ def test_log_settings_save_data_and_call_base_on_settings_save(monkeypatch):
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
     data = {"x": 1}
     p._log_settings_save_data(data)
 
@@ -315,7 +315,7 @@ def test_update_internal_state_and_get_api_settings_and_logging():
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
     p._update_internal_state()
     if p._debug_enabled is not True:
         pytest.fail("p._debug_enabled is not True")
@@ -344,7 +344,7 @@ def test_log_settings_after_save_emits_info():
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
     p._debug_enabled = True
     p._display_format = "f"
     p._debug_throttle_seconds = 7
@@ -363,7 +363,7 @@ def test_log_debug_throttle(monkeypatch):
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
     p._debug_enabled = True
     p._last_debug_time = 0
     p._debug_throttle_seconds = 10
@@ -379,7 +379,7 @@ def test_fallback_uptime_response_no_flask_uptime_unavailable(monkeypatch):
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
     monkeypatch.setattr(
         plugin.OctoprintUptimePlugin,
         "_get_uptime_info",
@@ -418,7 +418,7 @@ def test_fallback_uptime_response_handles_type_errors(monkeypatch):
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
 
     class BadFlask:
         """A mock Flask-like class used for testing error handling when the jsonify method fails.  # noqa: E501
@@ -718,7 +718,7 @@ def test_hook_inspection_and_safe_invoke(monkeypatch):
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
 
     def no_arg_func():
         """Returns the integer 1.
@@ -766,7 +766,7 @@ def test_hook_inspection_and_safe_invoke(monkeypatch):
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
 
     if get_hook_param_count_public(no_arg_func) is not None:
         pytest.fail("get_hook_param_count_public(no_arg_func) is not None")
@@ -785,7 +785,7 @@ def test_hook_inspection_and_safe_invoke(monkeypatch):
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
     p._safe_invoke_hook(bad, 1)
     if not any(c[0] == "exception" for c in p._logger.calls):
         pytest.fail("Expected at least one 'exception' log call")
@@ -1040,7 +1040,7 @@ def test_on_settings_initialized_invokes_hook_variants(monkeypatch):
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
 
     called = {"base0": False, "base1": None}
 
@@ -1073,7 +1073,7 @@ def test_invoke_settings_hook_unexpected_param_count():
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
     mp = pytest.MonkeyPatch()
     mp.setattr(p, "_get_hook_positional_param_count", lambda hook: 3)
     p._invoke_settings_hook(lambda: None)
@@ -1093,7 +1093,7 @@ def test_log_debug_throttled_no_logging(monkeypatch):
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
     p._debug_enabled = True
     monkeypatch.setattr(time, "time", lambda: 1000)
     p._last_debug_time = 1000
@@ -1122,7 +1122,7 @@ def test_fallback_uptime_response_flask_jsonify_raises(monkeypatch):
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
 
     class BadFlask:
         """A mock Flask-like class used for testing purposes.
@@ -1226,7 +1226,7 @@ def test_handle_permission_check_abort_raises(monkeypatch):
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
     monkeypatch.setattr(
         plugin.OctoprintUptimePlugin,
         "_check_permissions",
@@ -1250,7 +1250,7 @@ def test_get_api_settings_exceptions():
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
 
     class BadSettings:
         """A mock settings class that simulates a failure when attempting to retrieve a value.  # noqa: E501
@@ -1290,10 +1290,10 @@ def test_reload_with_octoprint_present_and_flask_abort(monkeypatch):
     FakeSimpleApi = type("FakeSimpleApi", (), {})
     FakeAsset = type("FakeAsset", (), {})
     FakeTemplate = type("FakeTemplate", (), {})
-    setattr(fake_plugin_mod, "SettingsPlugin", FakeSettings)
-    setattr(fake_plugin_mod, "SimpleApiPlugin", FakeSimpleApi)
-    setattr(fake_plugin_mod, "AssetPlugin", FakeAsset)
-    setattr(fake_plugin_mod, "TemplatePlugin", FakeTemplate)
+    fake_plugin_mod.SettingsPlugin = FakeSettings
+    fake_plugin_mod.SimpleApiPlugin = FakeSimpleApi
+    fake_plugin_mod.AssetPlugin = FakeAsset
+    fake_plugin_mod.TemplatePlugin = FakeTemplate
 
     fake_perm = types.ModuleType("octoprint.access.permissions")
     fake_flask = types.ModuleType("flask")
@@ -1351,8 +1351,8 @@ def test_reload_with_missing_gettext_uses_fallback(monkeypatch):
         """
         return None
 
-    setattr(fake_gettext, "bindtextdomain", bindtextdomain)
-    setattr(fake_gettext, "textdomain", lambda _name: None)
+    fake_gettext.bindtextdomain = bindtextdomain
+    fake_gettext.textdomain = lambda _name: None
 
     monkeypatch.setitem(sys.modules, "gettext", fake_gettext)
     importlib.reload(plugin)
@@ -1374,7 +1374,7 @@ def test_get_api_settings_multiple_cases():
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
 
     p._settings = DummySettings({})
     fmt, poll = p._get_api_settings()
@@ -1411,7 +1411,7 @@ def test_fallback_uptime_response_handles_exceptions(monkeypatch):
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
     monkeypatch.setattr(
         plugin.OctoprintUptimePlugin,
         "_get_uptime_info",
@@ -1460,7 +1460,7 @@ def test_safe_update_internal_state_logs_warning():
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
     p._safe_update_internal_state()
     if not any(c[0] == "warn" for c in p._logger.calls):
         raise AssertionError("Expected at least one 'warn' log call")
@@ -1492,7 +1492,7 @@ def test_log_settings_save_data_handles_logger_errors():
     if hasattr(p, "set_logger"):
         p.set_logger(BadLogger())
     else:
-        setattr(p, "_logger", BadLogger())
+        p._logger = BadLogger()
     p._log_settings_save_data({"x": 1})
 
 
@@ -1522,7 +1522,7 @@ def test_log_debug_inner_exception():
     if hasattr(p, "set_logger"):
         p.set_logger(BadLogger())
     else:
-        setattr(p, "_logger", BadLogger())
+        p._logger = BadLogger()
     p._debug_enabled = True
     p._last_debug_time = 0
     p._debug_throttle_seconds = 0
@@ -1607,7 +1607,7 @@ def test_get_uptime_info_exception_path():
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
     p.get_uptime_seconds = lambda: (_ for _ in ()).throw(TypeError("boom"))
     s, full, *_ = p._get_uptime_info()
     if not (s is None and full == plugin._("unknown")):
@@ -1702,9 +1702,7 @@ def test_get_settings_defaults_and_on_settings_save(monkeypatch):
         and called.get("call_base")
         and called.get("updated")
     ):
-        pytest.fail(
-            "Expected all hooks to be called: validate, log, call_base, updated"
-        )
+        pytest.fail("Expected all hooks to be called: validate, log, call_base, updated")
 
 
 def test_icon_only_setting_defaults_and_persistence():
@@ -1752,9 +1750,9 @@ def test_reload_plugin_with_gettext_bind_failure(monkeypatch):
         """
         raise OSError("nope")
 
-    setattr(fake_gettext, "bindtextdomain", bad_bind)
-    setattr(fake_gettext, "textdomain", lambda _name: None)
-    setattr(fake_gettext, "gettext", lambda s: s)
+    fake_gettext.bindtextdomain = bad_bind
+    fake_gettext.textdomain = lambda _name: None
+    fake_gettext.gettext = lambda s: s
 
     monkeypatch.setitem(sys.modules, "gettext", fake_gettext)
     importlib.reload(plugin)
@@ -1868,7 +1866,7 @@ def test_invoke_settings_hook_param_count_none_returns_early():
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
 
     called = {"invoked": False}
 
@@ -1924,12 +1922,10 @@ def test_get_octoprint_uptime_info_non_numeric_and_exception(monkeypatch):
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
     else:
-        setattr(p, "_logger", FakeLogger())
+        p._logger = FakeLogger()
 
     monkeypatch.setattr(p, "_get_octoprint_uptime", lambda: "invalid")
-    seconds, uptime_full, uptime_dhm, uptime_dh, uptime_d = (
-        p._get_octoprint_uptime_info()
-    )
+    seconds, uptime_full, uptime_dhm, uptime_dh, uptime_d = p._get_octoprint_uptime_info()
     if not (
         seconds is None
         and uptime_full == plugin._("unknown")
@@ -1937,9 +1933,7 @@ def test_get_octoprint_uptime_info_non_numeric_and_exception(monkeypatch):
         and uptime_dh == plugin._("unknown")
         and uptime_d == plugin._("unknown")
     ):
-        raise AssertionError(
-            "Expected unknown fallback for non-numeric OctoPrint uptime"
-        )
+        raise AssertionError("Expected unknown fallback for non-numeric OctoPrint uptime")
 
     monkeypatch.setattr(
         p, "_get_octoprint_uptime", lambda: (_ for _ in ()).throw(TypeError("x"))
