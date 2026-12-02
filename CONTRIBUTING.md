@@ -56,8 +56,9 @@ pytest
 
 The pre-commit hooks (isort and Ruff for Python, djLint for templates, Prettier
 for JS, LESS, JSON and YAML, plus codespell and ShellCheck) format and
-check the code on every commit; CI runs the same hooks. Install them once per
-clone:
+check the code on every commit; CI runs the same hooks. They also scan staged
+changes for secrets (gitleaks) and refuse commits made directly on `main`, `dev`,
+`master` or `testing`. Install them once per clone:
 
 ```bash
 pre-commit install
