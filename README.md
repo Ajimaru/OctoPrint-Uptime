@@ -178,14 +178,12 @@ Summary: this project exposes many status and quality badges (CI, linting, cover
 
 ### 🧪 2. Code Quality & Formatting
 
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000?style=flat-square&logo=black&logoColor=white)](https://github.com/psf/black)
+[![Code style: Ruff](https://img.shields.io/badge/code%20style-ruff-261230?style=flat-square&logo=ruff&logoColor=D7FF64)](https://github.com/astral-sh/ruff)
 [![Imports: isort](https://img.shields.io/badge/%20imports-isort-%231674b1?style=flat-square&labelColor=ef8336&logo=python&logoColor=white)](https://pycqa.github.io/isort/)
 [![Code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4?style=flat-square&logo=prettier&logoColor=white)](https://github.com/prettier/prettier)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?style=flat-square&logo=pre-commit&logoColor=white)](https://pre-commit.com/)
 [![Codacy Badge](https://img.shields.io/badge/dynamic/json?style=flat-square&label=Codacy&query=%24.grade&url=https%3A%2F%2Fapp.codacy.com%2Fapi%2Fv3%2Fanalysis%2Fsummary%3FprojectUuid%3D1b946ed41ef2479fa1eb254e6eea9fb0&color=blue&logo=codacy&logoColor=white)](https://app.codacy.com/gh/Ajimaru/OctoPrint-Uptime/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 [![Coverage](https://img.shields.io/badge/dynamic/json?style=flat-square&label=coverage&query=%24.totals.coverage&url=https%3A%2F%2Fcodecov.io%2Fapi%2Fv2%2Fgithub%2FAjimaru%2Frepos%2FOctoPrint-Uptime%2Fcommit%2F%3Fbranch%3Dmain%26page%3D1%26page_size%3D1&suffix=%25&color=brightgreen&logo=codecov&logoColor=white)](https://codecov.io/gh/Ajimaru/OctoPrint-Uptime)
-[![Pylint Score](https://img.shields.io/badge/pylint-10.0-green?style=flat-square&logo=python&logoColor=white)](https://www.pylint.org/)
-[![Bandit Security](https://img.shields.io/badge/bandit-security-green?style=flat-square&logo=python&logoColor=white)](https://bandit.readthedocs.io/en/latest/)
 [![Depfu](https://img.shields.io/badge/dependencies-managed%20by%20Depfu-blue?style=flat-square)](https://depfu.com/repos/github/Ajimaru/OctoPrint-Uptime)
 [![Depfu](https://badges.depfu.com/badges/4c4d586bd117970e7507b8111f73a465/count.svg)](https://depfu.com/github/Ajimaru/OctoPrint-Uptime?project_id=70412)
 [![Known Vulnerabilities](https://snyk.io/test/github/Ajimaru/OctoPrint-Uptime/badge.svg)](https://snyk.io/test/github/Ajimaru/OctoPrint-Uptime)

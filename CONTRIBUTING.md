@@ -44,7 +44,7 @@ After setting up your environment, complete these steps:
 - [ ] Install pre-commit in your venv (included in the `[develop]` extras or via `pip install pre-commit`)
 - [ ] Install git hooks: `pre-commit install`
 - [ ] Run tests to verify setup: `pytest`
-- [ ] Run pre-commit to verify hooks: `pre-commit run --hook-stage manual --all-files`
+- [ ] Run pre-commit to verify hooks: `pre-commit run --all-files`
 
 ### Running Tests
 
@@ -54,48 +54,26 @@ pytest
 
 ### Running Pre-commit
 
-We use `pre-commit` to enforce consistent formatting and basic quality checks.
-
-To run all checks manually:
-
-```bash
-pre-commit run --hook-stage manual --all-files
-```
-
-### Installing Pre-commit Hooks
-
-Install hooks once per clone:
+The pre-commit hooks (isort and Ruff for Python, djLint for templates, Prettier
+for JS, LESS, JSON and YAML, plus codespell and ShellCheck) format and
+check the code on every commit; CI runs the same hooks. Install them once per
+clone:
 
 ```bash
 pre-commit install
 ```
 
-**Do not run `pre-commit install`.** The wrapper at `.githooks/pre-commit` is the entry point Git invokes; it then delegates to `./.venv/bin/pre-commit run`. Running `pre-commit install` will fail with `Cowardly refusing to install hooks with 'core.hooksPath' set` (by design).
+Run all checks before pushing:
 
-**Available hooks:**
+```bash
+pre-commit run --all-files
+```
 
-- `pre-commit` — wrapper that runs the project's pre-commit suite from `./.venv` (formatting, linting, validation)
-- `post-commit` — auxiliary post-commit tasks
-
-After configuring, Git automatically runs these hooks on each commit. If a hook fails, the commit is rejected — fix the issues and re-commit.
-
-To temporarily skip hooks (not recommended):
+To skip the hooks for one commit (not recommended):
 
 ```bash
 git commit --no-verify
 ```
-
-**Automatic pre-commit autoupdate (optional):**
-
-If you want your local hooks to attempt to keep themselves updated before running, set the environment variable `PRECOMMIT_AUTOUPDATE=1`. The repo-local wrapper will run `pre-commit autoupdate` at most once per 24 hours. This is opt-in. Running autoupdate on every commit by default is not recommended because it may change `.pre-commit-config.yaml` unexpectedly.
-
-To enable:
-
-```bash
-export PRECOMMIT_AUTOUPDATE=1
-```
-
-Review any changes created by `autoupdate` before committing them.
 
 ---
 

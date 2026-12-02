@@ -320,9 +320,7 @@ class OctoprintUptimePlugin(
     def _get_octoprint_uptime_from_proc(self) -> Optional[float]:
         """Get process uptime from /proc on Linux in a clock-jump-safe way."""
         try:
-            if not (
-                os.path.exists("/proc/uptime") and os.path.exists("/proc/self/stat")
-            ):
+            if not (os.path.exists("/proc/uptime") and os.path.exists("/proc/self/stat")):
                 return None
 
             with open("/proc/uptime", encoding="utf-8") as f_uptime:
@@ -652,9 +650,7 @@ class OctoprintUptimePlugin(
                 "uptime_available": uptime_available,
             }
             if not uptime_available:
-                resp["uptime_note"] = _(
-                    "Uptime could not be determined on this system."
-                )
+                resp["uptime_note"] = _("Uptime could not be determined on this system.")
             try:
                 return _flask.jsonify(**resp)
             except (TypeError, ValueError, RuntimeError):
@@ -787,9 +783,7 @@ class OctoprintUptimePlugin(
             Tuple ``(seconds, uptime_full, uptime_dhm, uptime_dh, uptime_d)``.
         """
         try:
-            if hasattr(self, "get_uptime_seconds") and callable(
-                self.get_uptime_seconds
-            ):
+            if hasattr(self, "get_uptime_seconds") and callable(self.get_uptime_seconds):
                 res = self.get_uptime_seconds()
                 if isinstance(res, tuple) and len(res) == 2:
                     seconds, _source = res
@@ -869,8 +863,7 @@ class OctoprintUptimePlugin(
             if raw_fmt is None:
                 if logger:
                     logger.debug(
-                        "_get_api_settings: display_format missing, "
-                        "defaulting to 'full'"
+                        "_get_api_settings: display_format missing, defaulting to 'full'"
                     )
             else:
                 display_format = str(raw_fmt)

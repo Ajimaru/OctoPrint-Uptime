@@ -25,10 +25,10 @@ python3 -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 ```
 
-- **Python dependencies**: Install the project development extras, including `pyreverse` (provided by `pylint`):
+- **Python dependencies**: Install the docs requirements, including `pyreverse` (provided by `pylint`):
 
 ```bash
-pip install -e ".[develop]"
+pip install -r requirements-docs.txt
 ```
 
 - **System utilities**: `graphviz` (dot). Optional: `imagemagick` (`convert`) and `potrace` for fallback.

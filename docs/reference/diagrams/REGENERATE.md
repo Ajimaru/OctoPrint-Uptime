@@ -9,10 +9,10 @@ python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 ```
 
-- Install the project development extras (contains `pyreverse` via the `pylint` package) in the activated venv:
+- Install `requirements-docs.txt` (contains `pyreverse` via the `pylint` package) in the activated venv:
 
 ```bash
-pip install -e ".[develop]"
+pip install -r requirements-docs.txt
 ```
 
 - System tools required: `graphviz` (provides `dot`). Optional fallback tools: `imagemagick` (`convert`) and `potrace`.

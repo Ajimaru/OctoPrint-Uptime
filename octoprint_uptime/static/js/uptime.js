@@ -378,7 +378,7 @@ const NavbarUptimeViewModel = function (parameters = []) {
                 var octoprintStarted = new Date(Date.now() - octoprintSecs * 1000);
                 const octoprintStartedLabel = localize("OctoPrint Started:");
                 tooltipLines.push(
-                    octoprintStartedLabel + " " + octoprintStarted.toLocaleString(),
+                    octoprintStartedLabel + " " + octoprintStarted.toLocaleString()
                 );
             }
 
@@ -398,11 +398,11 @@ const NavbarUptimeViewModel = function (parameters = []) {
                     if (typeof window !== "undefined" && window.UptimeDebug) {
                         console.error(
                             "octoprint_uptime: failed to dispose existing tooltip: " +
-                                String(disposeErr),
+                                String(disposeErr)
                         );
                     } else {
                         console.warn(
-                            "octoprint_uptime: failed to dispose existing tooltip",
+                            "octoprint_uptime: failed to dispose existing tooltip"
                         );
                     }
                     // Fallback: attempt safe cleanup if normal disposal failed
@@ -415,7 +415,7 @@ const NavbarUptimeViewModel = function (parameters = []) {
                         if (typeof window !== "undefined" && window.UptimeDebug) {
                             console.error(
                                 "octoprint_uptime: fallback tooltip cleanup also failed",
-                                fallbackErr,
+                                fallbackErr
                             );
                         }
                     }
@@ -427,7 +427,7 @@ const NavbarUptimeViewModel = function (parameters = []) {
             if (typeof window !== "undefined" && window.UptimeDebug) {
                 console.error(
                     "octoprint_uptime: tooltip calculation error: " +
-                        JSON.stringify(data || {}),
+                        JSON.stringify(data || {})
                 );
             }
         }
@@ -514,11 +514,11 @@ const NavbarUptimeViewModel = function (parameters = []) {
                         console.error(
                             "octoprint_uptime: error processing uptime_available flag: " +
                                 "data=" +
-                                JSON.stringify(data || {}),
+                                JSON.stringify(data || {})
                         );
                     } else {
                         console.warn(
-                            "octoprint_uptime: error processing uptime_available flag",
+                            "octoprint_uptime: error processing uptime_available flag"
                         );
                     }
                 }
@@ -547,7 +547,7 @@ const NavbarUptimeViewModel = function (parameters = []) {
                     }
                     if (showOctoprint) {
                         uptimeLines.push(
-                            `${uptimeLabel} ${octoprintLabel} ${octoprintDisplayValue}`,
+                            `${uptimeLabel} ${octoprintLabel} ${octoprintDisplayValue}`
                         );
                     }
                     stopCompactToggleLoop();
@@ -640,7 +640,7 @@ const NavbarUptimeViewModel = function (parameters = []) {
                 console.error(
                     "octoprint_uptime: error rendering settings uptime note",
                     err,
-                    data,
+                    data
                 );
             } else {
                 console.warn("octoprint_uptime: error rendering settings uptime note");
@@ -674,7 +674,7 @@ const NavbarUptimeViewModel = function (parameters = []) {
         }
 
         settingsNotePromise = window.OctoPrint.simpleApiGet("octoprint_uptime", {
-            timeout: 10000,
+            timeout: 10000
         })
             .done((data) => {
                 settingsNotePromise = null;
@@ -689,12 +689,12 @@ const NavbarUptimeViewModel = function (parameters = []) {
                         "octoprint_uptime: failed to fetch uptime API for settings note",
                         textStatus,
                         errorThrown,
-                        jqXHR,
+                        jqXHR
                     );
                 } else {
                     console.warn(
                         "octoprint_uptime: failed to fetch uptime API for settings note:",
-                        textStatus,
+                        textStatus
                     );
                 }
             });
@@ -751,7 +751,7 @@ const NavbarUptimeViewModel = function (parameters = []) {
                     raw,
                     5,
                     60,
-                    "Compact toggle interval must be an integer between 5 and 60 seconds.",
+                    "Compact toggle interval must be an integer between 5 and 60 seconds."
                 );
             };
 
@@ -768,7 +768,7 @@ const NavbarUptimeViewModel = function (parameters = []) {
                     raw,
                     1,
                     120,
-                    "Debug throttle must be an integer between 1 and 120 seconds.",
+                    "Debug throttle must be an integer between 1 and 120 seconds."
                 );
             };
 
@@ -785,7 +785,7 @@ const NavbarUptimeViewModel = function (parameters = []) {
                     raw,
                     1,
                     120,
-                    "Polling interval must be an integer between 1 and 120 seconds.",
+                    "Polling interval must be an integer between 1 and 120 seconds."
                 );
             };
 
@@ -833,7 +833,7 @@ $(() => {
     window.OCTOPRINT_VIEWMODELS.push([
         NavbarUptimeViewModel,
         ["settingsViewModel"],
-        ["#navbar_plugin_octoprint_uptime"],
+        ["#navbar_plugin_octoprint_uptime"]
     ]);
     return true;
 });
