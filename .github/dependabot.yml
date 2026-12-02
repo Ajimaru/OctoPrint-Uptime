@@ -1,3 +1,6 @@
+# Dependency updates, shared by all plugin repos: once a month, one grouped pull
+# request per ecosystem with minor and major updates. Patch releases are skipped;
+# security fixes still arrive through Dependabot security updates.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -10,6 +13,13 @@ updates:
       github-actions:
         patterns:
           - "*"
+        update-types:
+          - minor
+          - major
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-patch
 
   - package-ecosystem: pip
     directory: "/"
@@ -18,33 +28,17 @@ updates:
       interval: monthly
     open-pull-requests-limit: 5
     groups:
-      dev-dependencies:
-        dependency-type: development
-        patterns:
-          - "*"
-      # Major bumps are deliberately not listed here: they stay individual
-      # PRs, since those are the ones that actually break things.
-      production-dependencies:
-        dependency-type: production
+      pip:
         patterns:
           - "*"
         update-types:
           - minor
-    # Patch bumps are ignored to keep PR volume low; security fixes still
-    # arrive through Dependabot security alerts, which ignore this filter.
+          - major
     ignore:
       - dependency-name: "*"
         update-types:
           - version-update:semver-patch
 
-  # package.json holds dev tooling only (eslint, prettier, jsdoc) — no runtime
-  # npm dependencies ship with the plugin.
-  #
-  # NOTE: routine npm updates have so far arrived from Depfu as batched
-  # "Update all development npm dependencies" pull requests. Depfu is
-  # configured from its dashboard, not from this repository, so enabling the
-  # ecosystem here means both bots watch the same five packages until npm is
-  # switched off on the Depfu side.
   - package-ecosystem: npm
     directory: "/"
     target-branch: dev
@@ -52,10 +46,12 @@ updates:
       interval: monthly
     open-pull-requests-limit: 5
     groups:
-      dev-dependencies:
-        dependency-type: development
+      npm:
         patterns:
           - "*"
+        update-types:
+          - minor
+          - major
     ignore:
       - dependency-name: "*"
         update-types:

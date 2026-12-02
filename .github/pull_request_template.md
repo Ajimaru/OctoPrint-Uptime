@@ -1,13 +1,20 @@
-# Pull Request
+## What and why
 
-<!-- English only: please write PR descriptions and discussions in English. -->
+<!-- What changes and why. Link the issue if there is one: Closes #123 -->
 
-- What does this change do?
+## Type of change
+
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Breaking change
+- [ ] Documentation
+- [ ] Maintenance (refactoring, CI, dependencies)
+
+## How was it tested?
+
+<!-- OctoPrint version, your setup (printer, connection, OS), and what you checked. -->
 
 ## Checklist
 
-- [ ] Public-facing text is in English
-- [ ] Tests pass (`pytest`)
-- [ ] Lint/formatting passes (`pre-commit run --all-files`)
-- [ ] Docs updated (if needed)
-- [ ] Workflow changes (if any) keep least-privilege `permissions:` and avoid `pull_request_target` unless strictly necessary
+- [ ] Both uptime sources still work (`/proc/uptime` and the psutil fallback)
+- [ ] New UI strings translated (de, en)
