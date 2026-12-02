@@ -38,5 +38,5 @@ __plugin_description__ = (
 __plugin_author__ = "Ajimaru"
 __plugin_url__ = "https://github.com/Ajimaru/OctoPrint-Uptime"
 __plugin_license__ = "AGPLv3"
-__plugin_pythoncompat__ = ">=3.9,<4"
+__plugin_pythoncompat__ = ">=3.9,<3.16"
 __plugin_implementation__ = OctoprintUptimePlugin()
