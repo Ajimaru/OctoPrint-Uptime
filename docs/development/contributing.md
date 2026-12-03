@@ -1,6 +1,6 @@
 # Contributing
 
-This page summarizes the contributor workflow for developers. The authoritative, repository-wide contributor guidance is in the top-level `CONTRIBUTING.md`; keep both in sync.
+This page summarizes the contributor workflow for developers.
 
 ## Quickstart
 
@@ -69,4 +69,4 @@ This will write the compiled `.mo` files into `octoprint_uptime/translations/<la
 
 Notes:
 
-- Keep changes small and focused. Follow the coding style in `CONTRIBUTING.md` (4-space indentation, English text, use `self._logger` for logging). Use the '.venv' directory for the virtual environment.
+- Keep changes small and focused. Follow the coding style (4-space indentation, English text, use `self._logger` for logging). Use the '.venv' directory for the virtual environment.

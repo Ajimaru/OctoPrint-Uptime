@@ -131,7 +131,7 @@ docs/
 │   ├── ui-placements.md              # UI integration
 │   └── i18n.md                       # Internationalization
 ├── development/                      # Developer guides
-│   ├── contributing.md               # Contributing guide (synced with top-level CONTRIBUTING.md)
+│   ├── contributing.md               # Contributing guide
 │   ├── testing.md                    # Testing guide (commands, coverage)
 │   ├── testing-diagrams.md           # Test-suite structure diagrams
 │   └── release-process.md            # Release process for maintainers
@@ -230,7 +230,7 @@ Workflow: `.github/workflows/docs.yml`
 
 ### Developer guides
 
-The developer-facing pages under `docs/development/` have been synchronized with the repository `CONTRIBUTING.md` and `tests/README.md` and include details on the `scripts/` helper scripts. See the `development` section in the docs for contributor, testing and release guidance.
+The developer-facing pages under `docs/development/` have been synchronized with `tests/README.md` and include details on the `scripts/` helper scripts. See the `development` section in the docs for contributor, testing and release guidance.
 
 ## Configuration
 
