@@ -128,11 +128,9 @@ When uptime cannot be determined, `uptime_available` is `false` and an additiona
 **Q: Which OSes are supported?**
 A: Linux is tested and supported. Other OSes may work but are not officially supported. See details in [How It Works](#note-about-uptime-retrieval).
 
-## Contributing
+## Code of Conduct
 
-Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines and instructions.
-
-Please also follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
 ## License
 
