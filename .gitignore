@@ -15,8 +15,6 @@ build/
 # === Python Runtime & Environments ===
 venv/
 .venv/
-venv-docs/
-.venv-docs/
 .cache/
 
 # === Python Generated ===
@@ -66,16 +64,11 @@ gh_logs/
 # === Local Configuration ===
 .python-version
 
-# === Generated API Docs ===
-docs/api/javascript.md
-
 # === Generated Diagrams (Intermediates) ===
 classes_OctoPrint-Uptime*.dot
 packages_OctoPrint-Uptime*.dot
 *.pnm
 
 # === Generated Diagrams (Output) ===
-docs/reference/diagrams/*.svg
 
 # === Documentation Build Output ===
-site/
