@@ -1,10 +1,7 @@
 # === Editor & IDE ===
 .DS_Store
-.idea
-.vscode
 *.swp
 *.swo
-*~
 *.bak
 
 # === Python Build & Distribution ===
@@ -21,54 +18,3 @@ venv/
 *.pyc
 *.pyo
 __pycache__
-
-# === Python Testing & Coverage ===
-.pytest_cache
-.coverage
-coverage.xml
-htmlcov
-
-# === Python Tools Cache ===
-.ruff_cache
-
-# === Logging ===
-*.log
-
-# === Node/Frontend ===
-node_modules/
-
-# === Git & GitHub ===
-.github/instructions/
-.github/copilot-instructions.md
-GITHUB_UPLOAD.md
-
-# === CI/Code Quality ===
-.claude/
-.codacy/
-.codacyignore
-.trivyignore
-codacy_trivy_results.json
-codacy-trivy.sarif
-codacy-trivy-skip.sarif
-codacy-trivy-args.sarif
-codacy-trivy-ignore.sarif
-
-# === Development-Only Folders ===
-.drafts/
-.local/
-.notes/
-.ideas/
-.qodo/
-gh_logs/
-
-# === Local Configuration ===
-.python-version
-
-# === Generated Diagrams (Intermediates) ===
-classes_OctoPrint-Uptime*.dot
-packages_OctoPrint-Uptime*.dot
-*.pnm
-
-# === Generated Diagrams (Output) ===
-
-# === Documentation Build Output ===
