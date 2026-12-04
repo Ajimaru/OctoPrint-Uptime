@@ -10,6 +10,12 @@
  * @module octoprint_uptime/navbar
  */
 /* global $, alert, clearTimeout, console, setTimeout, window */
+/**
+ * Translate a string with OctoPrint's gettext when it is available.
+ *
+ * @param {string} text - Text to translate.
+ * @returns {string} The translation, or the text itself.
+ */
 const localize = (text) => {
     if (typeof window.gettext === "function") {
         return window.gettext(text);
@@ -599,18 +605,6 @@ const NavbarUptimeViewModel = function (parameters = []) {
     };
 
     /**
-     * OctoPrint lifecycle hook - called once after all ViewModels have been
-     * bound and the settings are fully populated.
-     *
-     * Polling is deliberately deferred to this hook instead of starting
-     * immediately in the constructor, so that `getPluginSettings()` can
-     * resolve the Knockout observables from `settingsViewModel.settings`
-     * reliably on the very first call.
-     * @function onStartupComplete
-     * @memberof module:octoprint_uptime/navbar.NavbarUptimeViewModel
-     * @returns {void}
-     */
-    /**
      * Render the "uptime unavailable" note into the settings section.
      *
      * Only renders when the API explicitly reports `uptime_available: false`;
@@ -649,6 +643,18 @@ const NavbarUptimeViewModel = function (parameters = []) {
         return true;
     }
 
+    /**
+     * OctoPrint lifecycle hook - called once after all ViewModels have been
+     * bound and the settings are fully populated.
+     *
+     * Polling is deliberately deferred to this hook instead of starting
+     * immediately in the constructor, so that `getPluginSettings()` can
+     * resolve the Knockout observables from `settingsViewModel.settings`
+     * reliably on the very first call.
+     * @function onStartupComplete
+     * @memberof module:octoprint_uptime/navbar.NavbarUptimeViewModel
+     * @returns {void}
+     */
     this.onStartupComplete = () => {
         fetchUptime();
         return true;
@@ -705,19 +711,16 @@ const NavbarUptimeViewModel = function (parameters = []) {
     // Validate numeric settings on save: enforce integers in [1,120].
     try {
         if (settingsVM && typeof settingsVM.save === "function") {
-            /**
-             * Wrapped settings save that validates numeric plugin settings before
-             * delegating to the original `settingsViewModel.save()`.
-             * @function settingsVM.save
-             * @memberof module:octoprint_uptime/navbar.NavbarUptimeViewModel~settingsVM
-             * @returns {*} whatever the original `settingsViewModel.save()` returns
-             * @example
-             * // If validation fails, the wrapper shows an OctoPrint notification and
-             * // does not call the original save. Example error messages:
-             * // "Polling interval must be an integer between 1 and 120 seconds."
-             */
             const origSave = settingsVM.save.bind(settingsVM);
-            // Helper: Validate integer in range with localized message on failure.
+            /**
+             * Check that a setting value is an integer within a range.
+             *
+             * @param {*} rawValue - Value from the settings form.
+             * @param {number} min - Smallest allowed value.
+             * @param {number} max - Largest allowed value.
+             * @param {string} message - Error text, localized before it is returned.
+             * @returns {string|boolean} The error text, or false when the value is valid.
+             */
             var validateIntegerRange = function (rawValue, min, max, message) {
                 try {
                     if (rawValue === "" || rawValue === null || rawValue === undefined) {
@@ -738,7 +741,11 @@ const NavbarUptimeViewModel = function (parameters = []) {
                 return false;
             };
 
-            // Helper: Validate compact toggle interval
+            /**
+             * Validate the compact toggle interval (5-60 s).
+             *
+             * @returns {string|boolean} The error text, or false when valid.
+             */
             var validateCompactToggleInterval = function () {
                 var raw;
                 try {
@@ -755,7 +762,11 @@ const NavbarUptimeViewModel = function (parameters = []) {
                 );
             };
 
-            // Helper: Validate debug throttle
+            /**
+             * Validate the debug throttle (1-120 s).
+             *
+             * @returns {string|boolean} The error text, or false when valid.
+             */
             var validateDebugThrottle = function () {
                 var raw;
                 try {
@@ -772,7 +783,11 @@ const NavbarUptimeViewModel = function (parameters = []) {
                 );
             };
 
-            // Helper: Validate poll interval
+            /**
+             * Validate the polling interval (1-120 s).
+             *
+             * @returns {string|boolean} The error text, or false when valid.
+             */
             var validatePollInterval = function () {
                 var raw;
                 try {
@@ -789,7 +804,12 @@ const NavbarUptimeViewModel = function (parameters = []) {
                 );
             };
 
-            // Helper: Show error notification
+            /**
+             * Show validation errors as an OctoPrint notification, or an alert as fallback.
+             *
+             * @param {string[]} errors - Error texts.
+             * @returns {boolean} Always true.
+             */
             var showValidationErrors = function (errors) {
                 try {
                     if (
@@ -807,6 +827,17 @@ const NavbarUptimeViewModel = function (parameters = []) {
                 return true;
             };
 
+            /**
+             * Wrapped settings save that validates numeric plugin settings before
+             * delegating to the original `settingsViewModel.save()`.
+             * @function settingsVM.save
+             * @memberof module:octoprint_uptime/navbar.NavbarUptimeViewModel~settingsVM
+             * @returns {*} whatever the original `settingsViewModel.save()` returns
+             * @example
+             * // If validation fails, the wrapper shows an OctoPrint notification and
+             * // does not call the original save. Example error messages:
+             * // "Polling interval must be an integer between 1 and 120 seconds."
+             */
             settingsVM.save = () => {
                 const errors = [];
                 const compactToggleError = validateCompactToggleInterval();

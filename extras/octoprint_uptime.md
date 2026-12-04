@@ -10,7 +10,7 @@ license: AGPLv3
 
 date: 2026-02-18
 
-homepage: https://ajimaru.github.io/OctoPrint-Uptime/
+homepage: https://github.com/Ajimaru/OctoPrint-Uptime/wiki
 source: https://github.com/Ajimaru/OctoPrint-Uptime
 archive: https://github.com/Ajimaru/OctoPrint-Uptime/archive/main.zip
 

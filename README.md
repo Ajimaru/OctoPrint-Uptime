@@ -1,42 +1,54 @@
-<!-- markdownlint-disable MD041 MD033 -->
+<!-- markdownlint-disable MD033 MD041 -->
 <p align="center">
-  <img src="octoprint_uptime/static/img/uptime.svg" alt="OctoPrint Uptime Logo" width="96" />
+  <img src="octoprint_uptime/static/img/uptime.svg" alt="OctoPrint‑Uptime icon" width="96" />
 </p>
 <h1 align="center">OctoPrint‑Uptime</h1>
-<!-- markdownlint-enable MD041 MD033 -->
+<!-- markdownlint-enable MD033 MD041 -->
 
-[![License](https://img.shields.io/github/license/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=gnu&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/blob/main/LICENSE)
-[![Python](https://img.shields.io/badge/python-3.9--3.15-blue?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![License](https://img.shields.io/github/license/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=gnu&logoColor=white)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.9--3.15-blue?style=flat-square&logo=python&logoColor=white)](https://www.python.org)
 [![OctoPrint](https://img.shields.io/badge/OctoPrint-1.10.0%2B-blue?style=flat-square&logo=octoprint&logoColor=white)](https://octoprint.org)
-[![Latest Release](https://img.shields.io/github/v/release/Ajimaru/OctoPrint-Uptime?sort=semver&style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/releases/latest)
+[![Release](https://img.shields.io/github/v/release/Ajimaru/OctoPrint-Uptime?sort=semver&style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/releases/latest)
+[![Pre-release](https://img.shields.io/github/v/release/Ajimaru/OctoPrint-Uptime?include_prereleases&sort=semver&label=pre-release&style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/releases)
 [![Downloads](https://img.shields.io/github/downloads/Ajimaru/OctoPrint-Uptime/total?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/releases)
-[![Made with Love](https://img.shields.io/badge/made_with-❤️-ff69b4?style=flat-square)](https://github.com/Ajimaru/OctoPrint-Uptime)
+[![Made with Love](https://img.shields.io/badge/made_with-%E2%9D%A4%EF%B8%8F-ff69b4?style=flat-square)](https://github.com/Ajimaru/OctoPrint-Uptime)
 
-### Effortlessly track your OctoPrint server's uptime, right from your navbar
+**Shows how long your OctoPrint host and the OctoPrint process have been running, right in the navbar.**\
+**A small JSON API makes the same values available to scripts and other tools.**
 
-[![47% Vibe_Coded](https://img.shields.io/badge/47%25-Vibe_Coded-ff69b4?style=flat-square&logo=githubcopilot&logoColor=white)](https://github.com/ai-ecoverse/vibe-coded-badge-action)
+<!-- markdownlint-disable MD033 -->
+<p align="center">
+  <img src="assets/img/navbar.png" width="446" alt="Uptime in the OctoPrint navbar">
+  <br>
+  <em>Navbar – system and OctoPrint uptime at a glance</em>
+</p>
 
-> [!NOTE]
-> **About this project.** I built this for my own printer setup with AI, and if
-> it helps others, even better. I have tested it to the best of my knowledge and
-> ability, and every change is backed by an automated test suite, CI, and
-> security scans (Bandit, CodeQL). Disclosed here per the OctoPrint plugin guidelines.
-> Issues and PRs are welcome.
+<br>
 
-<!-- markdownlint-disable MD033-->
-<strong>
-  Lightweight OctoPrint plugin that displays both host system and OctoPrint process uptime in the navbar and exposes a small JSON API for tooling and integrations.<br />
-</strong>
-<br />
-<img src="assets/img/uptime_navbar.png" alt="OctoPrint Uptime Navbar" width="666" />
-<!-- markdownlint-enable MD033-->
+<p align="center">
+  <img src="assets/img/settings.png" width="560" alt="Uptime settings">
+  <br>
+  <em>Settings – choose what to show, the format and the polling interval</em>
+</p>
+
+<!-- markdownlint-enable MD033 -->
 
 ## Highlights
 
-- 🖥️ Navbar widget displaying system and OctoPrint uptime with configurable formats (full / dhm / dh / d / short)
-- 🔒 Small read‑only API at `/api/plugin/octoprint_uptime` (OctoPrint auth enforced)
-- ⚙️ Configurable polling interval and optional compact toggle mode
-- 📚 Developer documentation at [ajimaru.github.io/OctoPrint-Uptime](https://ajimaru.github.io/OctoPrint-Uptime/) (architecture, API reference, contributing)
+- 🖥️ **Two uptimes** – host system and OctoPrint process, side by side or in turn
+- 🕒 **Start times on hover** – the tooltip shows when the host and OctoPrint started
+- 🔤 **Display formats** – full, days/hours/minutes, days/hours or days only
+- 🪶 **Icon-only mode** – saves navbar space, uptimes stay in the tooltip
+- 🔌 **JSON API** – `/api/plugin/octoprint_uptime` for scripts and integrations
+
+## About this project
+
+> [!NOTE]
+> I built this plugin for my own printer setup with the help
+> of AI, and if it helps others, even better. I have tested it to the best of my
+> knowledge and ability; every change runs through an automated test suite, CI and security
+> scanning (CodeQL, secret scanning). Disclosed here per the OctoPrint plugin
+> guidelines. Issues and discussions are welcome.
 
 ## Installation
 
@@ -51,82 +63,13 @@ The link always installs the newest stable release; updates then arrive through
 OctoPrint's Software Update. Pre-releases and older versions are on the
 [releases page](https://github.com/Ajimaru/OctoPrint-Uptime/releases).
 
-## How It Works
+## Documentation
 
-The navbar widget polls the plugin API and displays both system and OctoPrint process uptime as formatted strings. The tooltip shows the calculated start datetimes for each enabled uptime type (localized).
+Configuration, usage and development notes live in the **[wiki](https://github.com/Ajimaru/OctoPrint-Uptime/wiki)**:
 
-### Note about uptime retrieval
-
-The plugin determines system uptime from `/proc/uptime` on Linux, falling back to the Python library `psutil` (boot time). OctoPrint process uptime is determined from `/proc/self/stat` on Linux, falling back to the process creation time reported by `psutil`. `psutil` is installed automatically as a dependency.
-
-The packaged dependency range is `psutil>=5.9.8,<8`, which keeps installs compatible with OctoPrint 1.10.x and newer OctoPrint versions.
-
-If system uptime cannot be determined, the plugin API returns `uptime_available: false` along with a human‑readable `uptime_note`.
-
-## Configuration
-
-Configure the plugin in **Settings** → **OctoPrint Uptime**:
-
-<!-- markdownlint-disable MD033 -->
-<img src="assets/img/uptime_settings.png" alt="OctoPrint Uptime Settings" width="666" />
-<br />
-<details>
-<summary>Settings Defaults</summary>
-
-- `show_system_uptime`: `true` - Show system uptime in the OctoPrint navbar
-- `show_octoprint_uptime`: `true` - Show OctoPrint uptime in the navbar
-- `icon_only`: `false` - Show only the uptime icon in the navbar to save space (uptimes stay visible in the tooltip)
-- `compact_display`: `false` - Toggle between system and OctoPrint uptime in the navbar
-- `compact_toggle_interval_seconds`: `5` - Interval for toggling between system and OctoPrint uptime in seconds (validated and clamped between 5-60s)
-- `display_format`: `full` - Display format for uptime (options: `full`, `dhm`, `dh`, `d`, `short`; `short` is a legacy alias that renders like `dh`)
-- `poll_interval_seconds`: `5` - Polling interval in seconds (validated and clamped between 1-120s)
-- `debug`: `false` - Enable debug logging for troubleshooting
-- `debug_throttle_seconds`: `60` - Throttle debug logs to reduce log spam (validated and clamped between 1-120s)
-
-</details>
-<!-- markdownlint-enable MD033 -->
-
-## FAQ
-
-**Q: The uptime in the navbar is not updating. What can I do?**
-A: Ensure that the `Polling interval` setting is set to a reasonable value (default is 5 seconds). Check the browser console for any errors related to the plugin API. Also, verify that the plugin is enabled in the OctoPrint settings.
-
-**Q: How can I change the display format of the uptime?**
-A: You can change the display format in the plugin settings under `Display format`. Options include
-`full`, `dhm`, `dh`, `d`, and `short`.
-
-**Q: How do I access the uptime API?**
-A: The uptime API is available at `/api/plugin/octoprint_uptime`. You need to include your OctoPrint API key in the request headers for authentication.
-Quick curl example:
-
-```bash
-curl -s -H "X-Api-Key: $API_KEY" http://localhost:5000/api/plugin/octoprint_uptime | jq
-```
-
-Example response:
-
-```json
-{
-  "seconds": 93784.0,
-  "uptime": "1d 2h 3m 4s",
-  "uptime_dhm": "1d 2h 3m",
-  "uptime_dh": "1d 2h",
-  "uptime_d": "1d",
-  "octoprint_seconds": 3665.0,
-  "octoprint_uptime": "1h 1m 5s",
-  "octoprint_uptime_dhm": "1h 1m",
-  "octoprint_uptime_dh": "1h",
-  "octoprint_uptime_d": "0d",
-  "display_format": "full",
-  "poll_interval_seconds": 5,
-  "uptime_available": true
-}
-```
-
-When uptime cannot be determined, `uptime_available` is `false` and an additional localized `uptime_note` explains why.
-
-**Q: Which OSes are supported?**
-A: Linux is tested and supported. Other OSes may work but are not officially supported. See details in [How It Works](#note-about-uptime-retrieval).
+- [Configuration](https://github.com/Ajimaru/OctoPrint-Uptime/wiki/Configuration) – every setting, display formats and combinations
+- [User Guide](https://github.com/Ajimaru/OctoPrint-Uptime/wiki/User-Guide) – where the values come from and FAQ
+- [Development Guide](https://github.com/Ajimaru/OctoPrint-Uptime/wiki/Development-Guide) – setup, architecture, API and code reference
 
 ## Code of Conduct
 
@@ -134,82 +77,67 @@ This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
 ## License
 
-AGPLv3 - See [LICENSE](LICENSE) for details.
+AGPL-3.0-or-later – see [LICENSE](LICENSE).
 
 ## Support
 
-- 🐛 **Bug Reports**: [GitHub Issues](https://github.com/Ajimaru/OctoPrint-Uptime/issues)
-- 💬 **Discussion**: [GitHub Discussions](https://github.com/Ajimaru/OctoPrint-Uptime/discussions)
-
-Note: For logs and troubleshooting, enable "debug logging" in the plugin settings.
-
-## Credits
-
-- **Original Request**: [Issue 4355](https://github.com/OctoPrint/OctoPrint/issues/4355) by [@Oxize](https://github.com/Oxize) (2021)
-- **Development**: Built following [OctoPrint Plugin Guidelines](https://docs.octoprint.org/en/main/plugins/index.html)
-- **Author and maintainer**: [Ajimaru](https://github.com/Ajimaru)
+- 🐛 [Issues](https://github.com/Ajimaru/OctoPrint-Uptime/issues) – bug reports and feature requests
+- 💬 [Discussions](https://github.com/Ajimaru/OctoPrint-Uptime/discussions) – questions, ideas and show-and-tell
 
 ## 100% Badge Coverage
 
-Summary: this project exposes many status and quality badges (CI, linting, coverage, releases, maintenance, etc.). The full badge set is available below; click to expand for details.
+Every status and quality badge of this project, grouped by topic.
 
 <!-- markdownlint-disable MD033 -->
 <details>
 <summary>Show all badges</summary>
 
-### 🏗️ 1. Build & Test Status
+### 🏗️ Build & Test
 
-[![CI](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-Uptime/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/actions/workflows/ci.yml?query=branch%3Amain)
-[![Docs workflow](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-Uptime/docs.yml?branch=main&label=Docs&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/actions/workflows/docs.yml?query=branch%3Amain)
+[![CI](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-Uptime/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/actions/workflows/ci.yml?query=branch%3Amain)
+[![CodeQL](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-Uptime/codeql.yml?branch=main&style=flat-square&label=CodeQL&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/actions/workflows/codeql.yml?query=branch%3Amain)
+[![Release](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-Uptime/release.yaml?style=flat-square&label=release&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/actions/workflows/release.yaml)
+[![Wiki sync](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-Uptime/wiki-sync.yml?branch=main&style=flat-square&label=wiki&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/actions/workflows/wiki-sync.yml?query=branch%3Amain)
 
-### 🧪 2. Code Quality & Formatting
+### 🧪 Code Quality
 
 [![Code style: Ruff](https://img.shields.io/badge/code%20style-ruff-261230?style=flat-square&logo=ruff&logoColor=D7FF64)](https://github.com/astral-sh/ruff)
 [![Imports: isort](https://img.shields.io/badge/%20imports-isort-%231674b1?style=flat-square&labelColor=ef8336&logo=python&logoColor=white)](https://pycqa.github.io/isort/)
 [![Code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4?style=flat-square&logo=prettier&logoColor=white)](https://github.com/prettier/prettier)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?style=flat-square&logo=pre-commit&logoColor=white)](https://pre-commit.com/)
-[![Codacy Badge](https://img.shields.io/badge/dynamic/json?style=flat-square&label=Codacy&query=%24.grade&url=https%3A%2F%2Fapp.codacy.com%2Fapi%2Fv3%2Fanalysis%2Fsummary%3FprojectUuid%3D1b946ed41ef2479fa1eb254e6eea9fb0&color=blue&logo=codacy&logoColor=white)](https://app.codacy.com/gh/Ajimaru/OctoPrint-Uptime/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
-[![Coverage](https://img.shields.io/badge/dynamic/json?style=flat-square&label=coverage&query=%24.totals.coverage&url=https%3A%2F%2Fcodecov.io%2Fapi%2Fv2%2Fgithub%2FAjimaru%2Frepos%2FOctoPrint-Uptime%2Fcommit%2F%3Fbranch%3Dmain%26page%3D1%26page_size%3D1&suffix=%25&color=brightgreen&logo=codecov&logoColor=white)](https://codecov.io/gh/Ajimaru/OctoPrint-Uptime)
-[![Depfu](https://img.shields.io/badge/dependencies-managed%20by%20Depfu-blue?style=flat-square)](https://depfu.com/repos/github/Ajimaru/OctoPrint-Uptime)
-[![Depfu](https://badges.depfu.com/badges/4c4d586bd117970e7507b8111f73a465/count.svg)](https://depfu.com/github/Ajimaru/OctoPrint-Uptime?project_id=70412)
-[![Known Vulnerabilities](https://snyk.io/test/github/Ajimaru/OctoPrint-Uptime/badge.svg)](https://snyk.io/test/github/Ajimaru/OctoPrint-Uptime)
+[![Codacy](https://img.shields.io/codacy/grade/1b946ed41ef2479fa1eb254e6eea9fb0?style=flat-square&logo=codacy&logoColor=white)](https://app.codacy.com/gh/Ajimaru/OctoPrint-Uptime/dashboard)
+[![Coverage](https://img.shields.io/codecov/c/github/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=codecov&logoColor=white)](https://codecov.io/gh/Ajimaru/OctoPrint-Uptime)
 
-### 🔄 3. CI/CD & Release
+### 🔄 Release
 
-[![SemVer](https://img.shields.io/badge/semver-2.0.0-blue?style=flat-square&logo=semver&logoColor=white)](https://semver.org/)
-[![Release Date](https://img.shields.io/github/release-date/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/releases)
-[![Latest Release](https://img.shields.io/github/v/release/Ajimaru/OctoPrint-Uptime?sort=semver&style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Ajimaru/OctoPrint-Uptime/total?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/releases)
-[![Pre‑Release](https://img.shields.io/github/v/release/Ajimaru/OctoPrint-Uptime?include_prereleases&label=pre-release&style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/releases)
-[![Python](https://img.shields.io/badge/python-3.9--3.15-blue?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![OctoPrint](https://img.shields.io/badge/OctoPrint-1.10.0%2B-blue?style=flat-square&logo=octoprint&logoColor=white)](https://octoprint.org)
+[![Versioning: PEP 440](https://img.shields.io/badge/versioning-PEP%20440-blue?style=flat-square&logo=python&logoColor=white)](https://peps.python.org/pep-0440/)
+[![Release date](https://img.shields.io/github/release-date/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/releases)
 [![Maintenance](https://img.shields.io/maintenance/yes/2026?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/graphs/commit-activity)
 
-### 📊 4. Repository Activity
+### 📊 Activity
 
-[![Open Issues](https://img.shields.io/github/issues/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/issues?q=is%3Aissue%20state%3Aopen)
-[![Closed Issues](https://img.shields.io/github/issues-closed-raw/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/issues?q=is%3Aissue%20state%3Aclosed)
-[![Open PRs](https://img.shields.io/github/issues-pr/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/pulls?q=is%3Apr+is%3Aopen)
-[![Closed PRs](https://img.shields.io/github/issues-pr-closed/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/pulls?q=is%3Apr+is%3Aclosed)
-[![Last Commit](https://img.shields.io/github/last-commit/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/commits/main)
-[![Commit Activity (year)](https://img.shields.io/github/commit-activity/y/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/graphs/commit-activity)
+[![Open issues](https://img.shields.io/github/issues/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/issues?q=is%3Aissue%20state%3Aopen)
+[![Closed issues](https://img.shields.io/github/issues-closed-raw/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/issues?q=is%3Aissue%20state%3Aclosed)
+[![Open PRs](https://img.shields.io/github/issues-pr/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/pulls?q=is%3Apr%20is%3Aopen)
+[![Closed PRs](https://img.shields.io/github/issues-pr-closed/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/pulls?q=is%3Apr%20is%3Aclosed)
+[![Last commit](https://img.shields.io/github/last-commit/Ajimaru/OctoPrint-Uptime/main?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/commits/main)
+[![Commit activity](https://img.shields.io/github/commit-activity/y/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/graphs/commit-activity)
 [![Contributors](https://img.shields.io/github/contributors/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/graphs/contributors)
 
-### 🧾 5. Metadata
+### 🧾 Metadata
 
-![Code Size](https://img.shields.io/github/languages/code-size/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)
-[![Security](https://img.shields.io/badge/security-policy-blue?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/blob/main/SECURITY.md)
-[![Snyk](https://img.shields.io/badge/security-snyk-blueviolet?style=flat-square&logo=snyk&logoColor=white)](https://app.snyk.io)
-![Languages Count](https://img.shields.io/github/languages/count/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)
-![Top Language](https://img.shields.io/github/languages/top/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)
-[![License](https://img.shields.io/github/license/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=gnu&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/blob/main/LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-Uptime/pulls)
+![Code size](https://img.shields.io/github/languages/code-size/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)
+[![Security policy](https://img.shields.io/badge/security-policy-blue?style=flat-square&logo=github&logoColor=white)](SECURITY.md)
+![Languages](https://img.shields.io/github/languages/count/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)
+![Top language](https://img.shields.io/github/languages/top/Ajimaru/OctoPrint-Uptime?style=flat-square&logo=github&logoColor=white)
 
 </details>
 <!-- markdownlint-enable MD033 -->
 
 ---
 
-![Stars](https://img.shields.io/github/stars/Ajimaru/OctoPrint-Uptime?style=social&logo=github) ![Forks](https://img.shields.io/github/forks/Ajimaru/OctoPrint-Uptime?style=social&logo=github) ![Watchers](https://img.shields.io/github/watchers/Ajimaru/OctoPrint-Uptime?style=social&logo=github)
+![Stars](https://img.shields.io/github/stars/Ajimaru/OctoPrint-Uptime?style=social&logo=github)
+![Forks](https://img.shields.io/github/forks/Ajimaru/OctoPrint-Uptime?style=social&logo=github)
+![Watchers](https://img.shields.io/github/watchers/Ajimaru/OctoPrint-Uptime?style=social&logo=github)
 
 **Like this plugin?** ⭐ Star the repo and share it with the OctoPrint community!
