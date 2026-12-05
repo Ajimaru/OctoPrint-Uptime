@@ -718,13 +718,13 @@ const NavbarUptimeViewModel = function (parameters = []) {
              * @param {*} rawValue - Value from the settings form.
              * @param {number} min - Smallest allowed value.
              * @param {number} max - Largest allowed value.
-             * @param {string} message - Error text, localized before it is returned.
+             * @param {string} message - Localized error text.
              * @returns {string|boolean} The error text, or false when the value is valid.
              */
             var validateIntegerRange = function (rawValue, min, max, message) {
                 try {
                     if (rawValue === "" || rawValue === null || rawValue === undefined) {
-                        return localize(message);
+                        return message;
                     }
                     const n = Number(rawValue);
                     if (
@@ -733,7 +733,7 @@ const NavbarUptimeViewModel = function (parameters = []) {
                         n > max ||
                         Math.floor(n) !== n
                     ) {
-                        return localize(message);
+                        return message;
                     }
                 } catch {
                     // Treat conversion failures the same as validation failures below.
@@ -758,7 +758,9 @@ const NavbarUptimeViewModel = function (parameters = []) {
                     raw,
                     5,
                     60,
-                    "Compact toggle interval must be an integer between 5 and 60 seconds."
+                    localize(
+                        "Compact toggle interval must be an integer between 5 and 60 seconds."
+                    )
                 );
             };
 
@@ -779,7 +781,9 @@ const NavbarUptimeViewModel = function (parameters = []) {
                     raw,
                     1,
                     120,
-                    "Debug throttle must be an integer between 1 and 120 seconds."
+                    localize(
+                        "Debug throttle must be an integer between 1 and 120 seconds."
+                    )
                 );
             };
 
@@ -800,7 +804,9 @@ const NavbarUptimeViewModel = function (parameters = []) {
                     raw,
                     1,
                     120,
-                    "Polling interval must be an integer between 1 and 120 seconds."
+                    localize(
+                        "Polling interval must be an integer between 1 and 120 seconds."
+                    )
                 );
             };
 
