@@ -128,17 +128,24 @@ format_uptime(3600)  # "1h 0m 0s"
 
 ## Translations
 
-Translatable strings live in the templates, the view model and the Python module. Extract
-and update the catalogs with pybabel:
+English and German are included; the interface follows OctoPrint's language setting.
 
-```bash
-pybabel extract -F babel.cfg -o translations/messages.pot .
-pybabel update -i translations/messages.pot -d translations
-pybabel compile -d translations
-```
-
-The compiled catalogs the plugin ships live in `octoprint_uptime/translations/`. CI checks
-that the catalogs match the source strings.
+- Templates mark text with `{{ _("…") }}`, the JavaScript with `gettext()`. Sentences with
+  values use placeholders, `_.sprintf(gettext("… %(name)s …"), {name: …})`, never concatenated
+  pieces. In templates a literal `%` is written `%%`.
+- `gettext` only exists once OctoPrint has started: call it inside functions or getters, never
+  while a script loads.
+- The view model calls gettext through `localize()`; `babel.cfg` lists it as a keyword. An `en`
+  catalog exists as well.
+- Strings OctoPrint itself translates (Save, Cancel, …) take OctoPrint's German wording. All
+  catalogs are merged at runtime, so a different translation would also change OctoPrint's own
+  interface.
+- The catalogs are `translations/messages.pot` and
+  `translations/<locale>/LC_MESSAGES/messages.po` with its compiled `.mo`. Both files are copied
+  to `octoprint_uptime/translations/`: templates read the `.mo`, the JavaScript strings come
+  from the `.po`. `translations/README.txt` has the pybabel commands.
+- The Translations job of the CI workflow fails when `messages.pot` or a catalog no longer
+  matches the sources.
 
 ## Releases
 
