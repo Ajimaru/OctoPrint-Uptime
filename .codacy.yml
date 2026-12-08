@@ -1,10 +1,12 @@
 ---
-# Paths Codacy does not analyse; shared by all plugins.
+# Paths Codacy does not analyse; shared by all plugins. This file cannot switch
+# tools or rules on or off: that is done in the Codacy coding standard.
+# Codacy reads it from the default branch only. Globs use Java syntax.
 exclude_paths:
   - "tests/**"
   - "**/test/**"
   - "docs/**"
-  - "scripts/**"
+  - ".github/**"
   - "translations/**"
   - "**/translations/**"
   - "archive/**"
@@ -12,33 +14,3 @@ exclude_paths:
   - "**/vendor/**"
   - "**/*.min.js"
   - "**/*.min.css"
-
-engines:
-  eslint:
-    enabled: true
-    options:
-      ignore_rules:
-        # SSR/framework rules irrelevant for plain browser JS
-        - "@lwc/lwc/no-restricted-browser-globals-during-ssr"
-        - "@lwc/lwc/no-async-operation"
-        - "@salesforce/aura/ecma-intrinsics"
-        # Flow type annotations not used in this project
-        - "flowtype/require-parameter-type"
-        - "flowtype/require-return-type"
-        # Functional programming style, not applicable
-        - "fp/no-nil"
-        # ES5 compatibility rules; OctoPrint targets modern browsers
-        - "es-x/no-block-scoped-variables"
-        - "es-x/no-arrow-functions"
-        - "es-x/no-default-parameters"
-        - "es-x/no-trailing-function-commas"
-        - "es-x/no-number-isfinite"
-        # TypeScript rules; the project is plain JS with @ts-nocheck on purpose
-        - "@typescript-eslint/ban-ts-comment"
-        - "@typescript-eslint/no-redeclare"
-        # unicorn is not adopted in this project
-        - "unicorn/consistent-function-scoping"
-  biome:
-    enabled: true
-  pmd:
-    enabled: true
