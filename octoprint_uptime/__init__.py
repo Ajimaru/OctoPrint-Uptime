@@ -40,3 +40,11 @@ __plugin_url__ = "https://github.com/Ajimaru/OctoPrint-Uptime"
 __plugin_license__ = "AGPLv3"
 __plugin_pythoncompat__ = ">=3.9,<3.16"
 __plugin_implementation__ = OctoprintUptimePlugin()
+
+# Without this hook OctoPrint's Software Update plugin never asks the plugin for
+# its update information, so installs would never be offered a new release.
+__plugin_hooks__ = {
+    "octoprint.plugin.softwareupdate.check_config": (
+        __plugin_implementation__.get_update_information
+    ),
+}

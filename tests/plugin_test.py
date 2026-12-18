@@ -2439,3 +2439,29 @@ def test__get_uptime_info_handles_logger_exception():
     s, full, *_ = p._get_uptime_info()
     if not (s is None and full == plugin._("unknown")):
         raise AssertionError("Expected s is None and full == plugin._('unknown')")
+
+
+def test_softwareupdate_hook_is_registered():
+    """The package registers the Software Update hook for the plugin instance.
+
+    OctoPrint only asks a plugin for its update information through the
+    ``octoprint.plugin.softwareupdate.check_config`` hook. Without it, installs
+    are never offered a new release. The returned key must match the plugin
+    identifier, which OctoPrint derives from the package name.
+    """
+    import octoprint_uptime  # pylint: disable=import-outside-toplevel
+
+    hooks = getattr(octoprint_uptime, "__plugin_hooks__", {})
+    hook = hooks.get("octoprint.plugin.softwareupdate.check_config")
+    if hook is None:
+        pytest.fail("softwareupdate.check_config hook is not registered")
+    if getattr(hook, "__self__", None) is not octoprint_uptime.__plugin_implementation__:
+        pytest.fail("hook is not bound to __plugin_implementation__")
+
+    info = hook()
+    if set(info) != {octoprint_uptime.__name__}:
+        pytest.fail(
+            f"update information keyed {set(info)}, expected the plugin identifier"
+        )
+    if info[octoprint_uptime.__name__].get("type") != "github_release":
+        pytest.fail("update information does not use the github_release check")
