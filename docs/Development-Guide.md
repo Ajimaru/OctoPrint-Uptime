@@ -10,12 +10,18 @@ git clone https://github.com/Ajimaru/OctoPrint-Uptime.git
 cd OctoPrint-Uptime
 python -m venv .venv && source .venv/bin/activate
 python -m pip install -e ".[develop]"
+python -m pip install OctoPrint                     # optional: only to run the plugin locally (octoprint serve); the tests don't need it
 pre-commit install
 
 pytest                                             # tests
 pytest --cov=octoprint_uptime --cov-report=html    # with coverage report
 pre-commit run --all-files
 ```
+
+`pre-commit run --all-files` reports `don't commit to branch` as **Failed** while `main`,
+`master`, `dev` or `testing` is checked out: the `no-commit-to-branch` hook blocks direct
+commits to those branches on purpose. Work on a feature branch, or skip that hook for a
+one-off check: `SKIP=no-commit-to-branch pre-commit run --all-files`.
 
 CI runs the tests on OctoPrint 1.x and 2.x with every supported Python version (3.9–3.15).
 
