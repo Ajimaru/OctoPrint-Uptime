@@ -9,7 +9,6 @@
  * Frontend module for the navbar uptime widget.
  * @module octoprint_uptime/navbar
  */
-/* global $, alert, clearTimeout, console, setTimeout, window */
 /**
  * Translate a string with OctoPrint's gettext when it is available.
  *
