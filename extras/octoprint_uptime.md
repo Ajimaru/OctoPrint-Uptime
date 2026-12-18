@@ -10,7 +10,7 @@ license: AGPLv3
 
 date: 2026-02-18
 
-homepage: https://ajimaru.github.io/OctoPrint-Uptime/
+homepage: https://github.com/Ajimaru/OctoPrint-Uptime/wiki
 source: https://github.com/Ajimaru/OctoPrint-Uptime
 archive: https://github.com/Ajimaru/OctoPrint-Uptime/archive/main.zip
 
@@ -35,7 +35,7 @@ compatibility:
     - 1.10.0
   os:
     - linux
-  python: ">=3.9,<4"
+  python: ">=3.9,<3.16"
 ---
 
 OctoPrint-Uptime is a lightweight plugin that displays both the host system uptime and OctoPrint process uptime in the navbar. Additionally, it provides a small, authenticated JSON API that can be queried by external tools or scripts.

@@ -1,50 +1,47 @@
 # Security Policy
 
-## Reporting a Vulnerability
+## Supported versions
 
-If you believe you have found a security vulnerability in this project, please report it privately.
+Security fixes are provided for the latest released version. Please make sure
+you are running the most recent release before reporting an issue.
 
-Please write security reports in **English**.
+## Security model
 
-Preferred reporting channels:
+How Uptime handles data:
 
-1. **GitHub Security Advisories** (recommended):
-   - Go to your repository on GitHub → **Security** → **Advisories** → **Report a vulnerability**.
-2. **Email**:
-   - Send details to: **[at ajimaru_gdr [at] pm [dot] me](mailto:at ajimaru_gdr [at] pm [dot] me)**
+- **Read-only.** The plugin reads the host's uptime from `/proc/uptime` (or
+  through psutil) and OctoPrint's own uptime. It opens no network connections,
+  runs no external commands and stores no credentials.
+- **API.** The uptime API requires a logged-in OctoPrint user.
 
-Please include:
+## Reporting a vulnerability
 
-- A clear description of the issue and its impact
-- Steps to reproduce (proof-of-concept if possible)
-- Affected versions and environment (OctoPrint version, browser, OS)
-- Any relevant logs or screenshots (with sensitive data removed)
+**Please do not open a public GitHub issue for security vulnerabilities.**
 
-## Disclosure Policy
+Report it privately through GitHub's
+[private vulnerability reporting](https://github.com/Ajimaru/OctoPrint-Uptime/security/advisories/new)
+or by email to **ajimaru_gdr [at] pm [dot] me**. Include:
 
-- We will acknowledge receipt of your report as soon as possible.
-- We will work with you to validate the issue and determine a remediation plan.
-- Please do not disclose the issue publicly until a fix is available.
+- A description of the vulnerability and its potential impact.
+- Steps to reproduce or a proof-of-concept (if safe to share).
+- Any suggested mitigations you are aware of.
 
-## Supported Versions
-
-Security fixes are provided for the latest released version.
+You will receive an acknowledgement of your report, followed by a status update
+once it has been reviewed. If the issue is confirmed, a patch and coordinated
+disclosure will follow as quickly as possible.
 
 ## Scope
 
-This policy applies to vulnerabilities in this repository, including backend (Python), templates, and frontend assets shipped with the plugin.
+Issues in scope for this project:
 
-## Out of scope
+- Vulnerabilities in the plugin's backend (Python), templates and frontend
+  assets.
+- Authentication or authorization bypasses in the plugin's API endpoint.
+- Information disclosure beyond the uptime values.
 
-The following are not covered by this policy and should not be reported here:
+Out of scope:
 
-- Third‑party services and integrations (hosted by others).
-- External hosted environments or infrastructure (cloud providers, CI runners).
-- Upstream dependencies not shipped in this repository (report to their maintainers).
-- Customer data or secrets stored outside the repository.
-
-If you discover issues in any of the above, please report them to the appropriate service provider or upstream project instead of filing them here.
-
-## Safe Harbor
-
-We support good-faith security research. Please avoid privacy violations, data destruction, and service disruption.
+- Vulnerabilities in OctoPrint itself — please report those to the
+  [OctoPrint project](https://github.com/OctoPrint/OctoPrint/security).
+- Upstream dependencies not shipped in this repository — please report those
+  to their maintainers.

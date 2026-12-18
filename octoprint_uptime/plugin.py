@@ -13,12 +13,15 @@ import importlib
 import inspect
 import os
 import time
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as _pkg_version
 from typing import Any, Optional
 
+# Version lives in pyproject.toml; read it back from the package metadata.
 try:
-    from ._version import VERSION
-except (ImportError, ModuleNotFoundError):
-    VERSION = "0.0.0"
+    VERSION = _pkg_version("OctoPrint-Uptime")
+except PackageNotFoundError:
+    VERSION = "0.0.0+unknown"
 
 try:
     import flask as _flask
@@ -206,6 +209,20 @@ class OctoprintUptimePlugin(
                 "user": "Ajimaru",
                 "repo": "OctoPrint-Uptime",
                 "current": VERSION,
+                # Pre-releases are offered only on the pre-release channel; its key must
+                # differ from the stable branch, or OctoPrint treats the channel as stable.
+                "stable_branch": {
+                    "name": "Stable",
+                    "branch": "main",
+                    "commitish": ["main"],
+                },
+                "prerelease_branches": [
+                    {
+                        "name": "Pre-release",
+                        "branch": "prerelease",
+                        "commitish": ["main", "dev"],
+                    }
+                ],
                 "pip": (
                     "https://github.com/Ajimaru/"
                     "OctoPrint-Uptime/archive/{target_version}.zip"
@@ -317,9 +334,7 @@ class OctoprintUptimePlugin(
     def _get_octoprint_uptime_from_proc(self) -> Optional[float]:
         """Get process uptime from /proc on Linux in a clock-jump-safe way."""
         try:
-            if not (
-                os.path.exists("/proc/uptime") and os.path.exists("/proc/self/stat")
-            ):
+            if not (os.path.exists("/proc/uptime") and os.path.exists("/proc/self/stat")):
                 return None
 
             with open("/proc/uptime", encoding="utf-8") as f_uptime:
@@ -649,9 +664,7 @@ class OctoprintUptimePlugin(
                 "uptime_available": uptime_available,
             }
             if not uptime_available:
-                resp["uptime_note"] = _(
-                    "Uptime could not be determined on this system."
-                )
+                resp["uptime_note"] = _("Uptime could not be determined on this system.")
             try:
                 return _flask.jsonify(**resp)
             except (TypeError, ValueError, RuntimeError):
@@ -784,9 +797,7 @@ class OctoprintUptimePlugin(
             Tuple ``(seconds, uptime_full, uptime_dhm, uptime_dh, uptime_d)``.
         """
         try:
-            if hasattr(self, "get_uptime_seconds") and callable(
-                self.get_uptime_seconds
-            ):
+            if hasattr(self, "get_uptime_seconds") and callable(self.get_uptime_seconds):
                 res = self.get_uptime_seconds()
                 if isinstance(res, tuple) and len(res) == 2:
                     seconds, _source = res
@@ -866,8 +877,7 @@ class OctoprintUptimePlugin(
             if raw_fmt is None:
                 if logger:
                     logger.debug(
-                        "_get_api_settings: display_format missing, "
-                        "defaulting to 'full'"
+                        "_get_api_settings: display_format missing, defaulting to 'full'"
                     )
             else:
                 display_format = str(raw_fmt)
