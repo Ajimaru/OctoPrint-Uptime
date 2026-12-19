@@ -88,7 +88,8 @@ class FakeLogger:
         self.calls.append(("warn", msg, args))
 
     def exception(self, msg, *args):
-        """Logs an exception message and its arguments by appending them to the calls list.  # noqa: E501
+        """Logs an exception message and its arguments by appending them to the calls
+        list.
 
         Args:
             msg (str): The exception message to log.
@@ -108,7 +109,8 @@ class DummySettings:
 
     Methods:
         __init__(data=None): Initializes the DummySettings instance with optional data.
-        get(keys): Retrieves the value associated with the first key in the provided list or tuple.  # noqa: E501
+        get(keys): Retrieves the value associated with the first key in the provided
+            list or tuple.
     """
 
     def __init__(self, data=None):
@@ -120,13 +122,13 @@ class DummySettings:
         self._data = data or {}
 
     def get(self, keys):
-        """Retrieve the value associated with the first key in the provided list or tuple.  # noqa: E501
+        """Retrieve the value associated with the first key in the provided list or tuple.
 
         Args:
             keys (list or tuple): A list or tuple of keys to look up.
 
         Returns:
-            The value associated with the first key if keys is a non-empty list or tuple;  # noqa: E501
+            The value associated with the first key if keys is a non-empty list or tuple;
             otherwise, None.
         """
         if isinstance(keys, (list, tuple)) and keys:
@@ -158,7 +160,7 @@ def test_format_uptime_dhm_dh_d():
     - `format_uptime_dh` correctly formats seconds into "Xd Xh" or "Xh".
     - `format_uptime_d` correctly formats seconds into "Xd".
 
-    Assertions are made for representative input values to ensure expected output strings.  # noqa: E501
+    Assertions are made for representative input values to ensure expected output strings.
     """
     val = plugin.format_uptime_dhm(3600)
     if val != "1h 0m":
@@ -198,7 +200,8 @@ def test_validate_and_sanitize_settings_plugins_not_dict():
 
 
 def test_validate_and_sanitize_settings_octoprint_uptime_not_dict():
-    """Test that _validate_and_sanitize_settings handles 'octoprint_uptime' key not being a dict.  # noqa: E501
+    """Test that _validate_and_sanitize_settings handles 'octoprint_uptime' key not being
+    a dict.
 
     This test passes a dictionary where 'octoprint_uptime' is a list or None and ensures
     no exception is raised and the input is unchanged.
@@ -211,12 +214,12 @@ def test_validate_and_sanitize_settings_octoprint_uptime_not_dict():
         p._validate_and_sanitize_settings(data)
         if "octoprint_uptime" not in data["plugins"]:
             pytest.fail(
-                "'octoprint_uptime' key missing from settings['plugins'] after validation"  # noqa: E501
+                "'octoprint_uptime' key missing from settings['plugins'] after validation"
             )
 
 
 def test_validate_and_sanitize_settings_valid_and_invalid_values():
-    """Test that _validate_and_sanitize_settings clamps and sanitizes values as expected.  # noqa: E501
+    """Test that _validate_and_sanitize_settings clamps and sanitizes values as expected.
 
     This test checks that values above/below allowed range are clamped,
     and invalid types are replaced with defaults.
@@ -278,9 +281,9 @@ def test_validate_and_sanitize_settings_valid_and_invalid_values():
 
 
 def test_log_settings_save_data_and_call_base_on_settings_save(monkeypatch):
-    """Test that OctoprintUptimePlugin correctly logs settings save data and safely calls the base  # noqa: E501
-    on_settings_save method, ensuring exceptions from the base method are swallowed and do not  # noqa: E501
-    propagate.
+    """Test that OctoprintUptimePlugin correctly logs settings save data and safely calls
+    the base on_settings_save method, ensuring exceptions from the base method are
+    swallowed and do not propagate.
     """
     p = plugin.OctoprintUptimePlugin()
     if hasattr(p, "set_logger"):
@@ -300,7 +303,7 @@ def test_log_settings_save_data_and_call_base_on_settings_save(monkeypatch):
 
 
 def test_update_internal_state_and_get_api_settings_and_logging():
-    """Test that OctoprintUptimePlugin correctly updates its internal state from settings,  # noqa: E501
+    """Test that OctoprintUptimePlugin correctly updates its internal state from settings,
     retrieves API settings, and clamps the poll interval to the allowed maximum.
     """
     p = plugin.OctoprintUptimePlugin()
@@ -355,9 +358,9 @@ def test_log_settings_after_save_emits_info():
 
 
 def test_log_debug_throttle(monkeypatch):
-    """Test that the _log_debug method logs a debug message when throttling conditions are met.  # noqa: E501
-    This test sets up the plugin with debug enabled and a throttle interval, mocks the current time,  # noqa: E501
-    calls _log_debug, and asserts that a debug log entry is created.
+    """Test that the _log_debug method logs a debug message when throttling conditions are
+    met. This test sets up the plugin with debug enabled and a throttle interval, mocks
+    the current time, calls _log_debug, and asserts that a debug log entry is created.
     """
     p = plugin.OctoprintUptimePlugin()
     if hasattr(p, "set_logger"):
@@ -374,7 +377,8 @@ def test_log_debug_throttle(monkeypatch):
 
 
 def test_fallback_uptime_response_no_flask_uptime_unavailable(monkeypatch):
-    """Test _fallback_uptime_response when uptime info is unavailable and Flask is not present."""  # noqa: E501
+    """Test _fallback_uptime_response when uptime info is unavailable and Flask is not
+    present."""
     p = plugin.OctoprintUptimePlugin()
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
@@ -405,8 +409,8 @@ def test_fallback_uptime_response_no_flask_uptime_unavailable(monkeypatch):
 
 
 def test_fallback_uptime_response_handles_type_errors(monkeypatch):
-    """Test that _fallback_uptime_response handles TypeError from Flask's jsonify gracefully,  # noqa: E501
-    falling back to a dict response.
+    """Test that _fallback_uptime_response handles TypeError from Flask's jsonify
+    gracefully, falling back to a dict response.
     """
     p = plugin.OctoprintUptimePlugin()
     p._settings = DummySettings(
@@ -421,7 +425,8 @@ def test_fallback_uptime_response_handles_type_errors(monkeypatch):
         p._logger = FakeLogger()
 
     class BadFlask:
-        """A mock Flask-like class used for testing error handling when the jsonify method fails.  # noqa: E501
+        """A mock Flask-like class used for testing error handling when the jsonify method
+        fails.
 
         Methods
         -------
@@ -460,7 +465,8 @@ def test_fallback_uptime_response_handles_type_errors(monkeypatch):
 
 
 def test_fallback_uptime_response_logger_exception(monkeypatch):
-    """Test that _fallback_uptime_response handles exceptions from logger without crashing."""  # noqa: E501
+    """Test that _fallback_uptime_response handles exceptions from logger without
+    crashing."""
     p = plugin.OctoprintUptimePlugin()
 
     class BadLogger:
@@ -549,11 +555,11 @@ def test_fallback_uptime_response_flask_jsonify_args(monkeypatch):
 
         @staticmethod
         def jsonify(**kwargs):
-            """Converts keyword arguments to a JSON-like dictionary and updates the captured  # noqa: E501
-            dictionary with the provided values.
+            """Converts keyword arguments to a JSON-like dictionary and updates the
+            captured dictionary with the provided values.
 
             Args:
-                **kwargs: Arbitrary keyword arguments to be included in the JSON response  # noqa: E501
+                **kwargs: Arbitrary keyword arguments to be included in the JSON response
                 and captured.
 
             Returns:
@@ -589,10 +595,12 @@ def test_on_api_get_permission_and_response(monkeypatch):
     """Test on_api_get behavior for permitted and denied requests.
 
     Verifies two code paths:
-    - Permission granted: patches _check_permissions to True and _get_uptime_info to a known tuple,  # noqa: E501
-        ensures on_api_get() returns the expected uptime dictionary {"uptime": "42s"}.
+    - Permission granted: patches _check_permissions to True and _get_uptime_info to a
+        known tuple, ensures on_api_get() returns the expected uptime dictionary
+        {"uptime": "42s"}.
     - Permission denied: patches _check_permissions to False and verifies that
-        _handle_permission_check() returns a truthy dict (expected permission-denied response).  # noqa: E501
+        _handle_permission_check() returns a truthy dict (expected permission-denied
+        response).
 
     Uses monkeypatch to control plugin internals and sets plugin._flask to None to avoid
     Flask dependency.
@@ -616,7 +624,7 @@ def test_on_api_get_permission_and_response(monkeypatch):
     out = p.on_api_get()
     if out != {"uptime": "42s", "octoprint_uptime": "1s"}:
         pytest.fail(
-            f"Expected out == {{'uptime': '42s', 'octoprint_uptime': '1s'}}, got {out!r}"  # noqa: E501
+            f"Expected out == {{'uptime': '42s', 'octoprint_uptime': '1s'}}, got {out!r}"
         )
 
     monkeypatch.setattr(
@@ -632,9 +640,10 @@ def test_on_api_get_permission_and_response(monkeypatch):
 def test_get_uptime_info_custom_getter():
     """Test that the OctoprintUptimePlugin correctly uses a custom uptime getter.
 
-    This test replaces the plugin's `get_uptime_seconds` method with a lambda that returns  # noqa: E501
+    This test replaces the plugin's `get_uptime_seconds` method with a lambda that returns
     a fixed uptime value and a custom source string. It then verifies that the returned
-    uptime seconds match the expected value and that the plugin records the correct source.  # noqa: E501
+    uptime seconds match the expected value and that the plugin records the correct
+    source.
     """
     p = plugin.OctoprintUptimePlugin()
     p.get_uptime_seconds = lambda: (200, "custom")
@@ -650,9 +659,9 @@ def test_get_uptime_info_custom_getter():
 def test_get_uptime_from_psutil_and_proc(monkeypatch):
     """Test that uptime can be retrieved from both psutil and /proc/uptime sources.
 
-    This test verifies that the plugin correctly calculates uptime using psutil's boot_time  # noqa: E501
-    and by reading from /proc/uptime,
-    ensuring both code paths are exercised and return expected values.
+    This test verifies that the plugin correctly calculates uptime using psutil's
+    boot_time and by reading from /proc/uptime, ensuring both code paths are exercised and
+    return expected values.
     """
     p = plugin.OctoprintUptimePlugin()
 
@@ -673,7 +682,7 @@ def test_get_uptime_from_psutil_and_proc(monkeypatch):
             ImportError: If the module name is not in the allowed set.
 
         Special Cases:
-            - If 'psutil' is requested, returns the 'fake_ps' object instead of importing.  # noqa: E501
+            - If 'psutil' is requested, returns the 'fake_ps' object instead of importing.
         """
         if name == "psutil":
             return fake_ps
@@ -710,9 +719,9 @@ def test_get_uptime_from_psutil_and_proc(monkeypatch):
 def test_hook_inspection_and_safe_invoke(monkeypatch):
     """Test hook inspection and safe invocation logic in OctoprintUptimePlugin.
 
-    This test verifies that the plugin correctly determines the number of positional parameters  # noqa: E501
-    for various hook functions, handles exceptions raised by inspect.signature, and safely  # noqa: E501
-    invokes hooks, logging exceptions without raising them.
+    This test verifies that the plugin correctly determines the number of positional
+    parameters for various hook functions, handles exceptions raised by inspect.signature,
+    and safely invokes hooks, logging exceptions without raising them.
     """
     p = plugin.OctoprintUptimePlugin()
     if hasattr(p, "set_logger"):
@@ -854,8 +863,8 @@ def test_get_uptime_from_psutil_import_error_and_bad_boot(monkeypatch):
 
     This test verifies that:
     - When the psutil module cannot be imported (ImportError), the method returns None.
-    - When the psutil module is imported but its boot_time method returns an invalid value,  # noqa: E501
-      the method also returns None.
+    - When the psutil module is imported but its boot_time method returns an invalid
+      value, the method also returns None.
     """
     p = plugin.OctoprintUptimePlugin()
     monkeypatch.setattr(
@@ -866,7 +875,8 @@ def test_get_uptime_from_psutil_import_error_and_bad_boot(monkeypatch):
     res = p._get_uptime_from_psutil()
     if res is not None:
         pytest.fail(
-            "_get_uptime_from_psutil() should return None when import_module raises ImportError"  # noqa: E501
+            "_get_uptime_from_psutil() should return None when import_module raises "
+            "ImportError"
         )
 
     fake_ps = SimpleNamespace(boot_time=lambda: "invalid")
@@ -978,7 +988,8 @@ def test_get_octoprint_uptime_import_error(monkeypatch):
     res = p._get_octoprint_uptime()
     if res is not None:
         pytest.fail(
-            "_get_octoprint_uptime() should return None when import_module raises ImportError"  # noqa: E501
+            "_get_octoprint_uptime() should return None when import_module raises "
+            "ImportError"
         )
 
 
@@ -990,7 +1001,7 @@ def test_get_octoprint_uptime_info(monkeypatch):
         """A mock process class for testing uptime calculations.
 
         This class simulates a psutil.Process object with a fixed uptime,
-        useful for testing time-related functionality without relying on actual processes.  # noqa: E501
+        useful for testing time-related functionality without relying on actual processes.
 
         Attributes:
             pid: The process ID of the fake process.
@@ -1003,7 +1014,8 @@ def test_get_octoprint_uptime_info(monkeypatch):
             """Create a mock time value for testing.
 
             Returns:
-                float: A timestamp representing 1 hour, 1 minute, and 5 seconds ago from the  # noqa: E501
+                float: A timestamp representing 1 hour, 1 minute, and 5 seconds ago from
+                    the
                 current time.
             """
             return time.time() - 3665  # 1h 1m 5s
@@ -1028,11 +1040,11 @@ def test_get_octoprint_uptime_info(monkeypatch):
 
 
 def test_on_settings_initialized_invokes_hook_variants(monkeypatch):
-    """Test that the `on_settings_initialized` method of `OctoprintUptimePlugin` correctly invokes  # noqa: E501
-    the base class hook with both 0 and 1 argument variants.
+    """Test that the `on_settings_initialized` method of `OctoprintUptimePlugin` correctly
+    invokes the base class hook with both 0 and 1 argument variants.
 
     This test uses monkeypatching to replace the `on_settings_initialized` method of
-    `SettingsPluginBase` with functions that accept either zero or one argument, ensuring  # noqa: E501
+    `SettingsPluginBase` with functions that accept either zero or one argument, ensuring
     that the plugin's method can handle both cases without error and passes the correct
     parameters when required.
     """
@@ -1083,11 +1095,12 @@ def test_invoke_settings_hook_unexpected_param_count():
 
 
 def test_log_debug_throttled_no_logging(monkeypatch):
-    """Test that the _log_debug method does not log a debug message when throttling is in effect.  # noqa: E501
+    """Test that the _log_debug method does not log a debug message when throttling is in
+    effect.
 
-    This test sets up the OctoprintUptimePlugin with debug logging enabled and simulates the  # noqa: E501
-    current time such that the last debug log was just now, and the throttle interval has not  # noqa: E501
-    yet passed. It verifies that no debug log is emitted under these conditions.
+    This test sets up the OctoprintUptimePlugin with debug logging enabled and simulates
+    the current time such that the last debug log was just now, and the throttle interval
+    has not yet passed. It verifies that no debug log is emitted under these conditions.
     """
     p = plugin.OctoprintUptimePlugin()
     if hasattr(p, "set_logger"):
@@ -1133,7 +1146,8 @@ def test_fallback_uptime_response_flask_jsonify_raises(monkeypatch):
 
         @staticmethod
         def jsonify(**kwargs):
-            """Raises a TypeError indicating that the 'jsonify' function is not implemented.  # noqa: E501
+            """Raises a TypeError indicating that the 'jsonify' function is not
+            implemented.
 
             Args:
                 **kwargs: Arbitrary keyword arguments.
@@ -1160,8 +1174,8 @@ def test_fallback_uptime_response_flask_jsonify_raises(monkeypatch):
 
 
 def test_on_api_get_with_flask_returns_json(monkeypatch):
-    """Test that the `on_api_get` method of `OctoprintUptimePlugin` returns a JSON response  # noqa: E501
-    when using a Flask-like `jsonify` function.
+    """Test that the `on_api_get` method of `OctoprintUptimePlugin` returns a JSON
+    response when using a Flask-like `jsonify` function.
 
     This test uses monkeypatching to:
     - Replace the `_flask` module with a fake class that provides a `jsonify` method.
@@ -1253,7 +1267,8 @@ def test_get_api_settings_exceptions():
         p._logger = FakeLogger()
 
     class BadSettings:
-        """A mock settings class that simulates a failure when attempting to retrieve a value.  # noqa: E501
+        """A mock settings class that simulates a failure when attempting to retrieve a
+        value.
 
         Raises:
             ValueError: Always raised when the 'get' method is called.
@@ -1300,7 +1315,8 @@ def test_reload_with_octoprint_present_and_flask_abort(monkeypatch):
     aborted = {}
 
     def fake_abort(code):
-        """Simulates an abort operation by setting the provided code in the 'aborted' dictionary.  # noqa: E501
+        """Simulates an abort operation by setting the provided code in the 'aborted'
+        dictionary.
 
         Args:
             code: The code to set as the abort reason.
@@ -1334,7 +1350,8 @@ def test_reload_with_octoprint_present_and_flask_abort(monkeypatch):
 
 def test_reload_with_missing_gettext_uses_fallback(monkeypatch):
     """Test that when the 'gettext' module is present but lacks the 'gettext' function,
-    the plugin falls back to a default translation function that returns the input unchanged.  # noqa: E501
+    the plugin falls back to a default translation function that returns the input
+    unchanged.
     """
 
     fake_gettext = types.ModuleType("gettext")
@@ -1363,7 +1380,7 @@ def test_reload_with_missing_gettext_uses_fallback(monkeypatch):
 
 
 def test_get_api_settings_multiple_cases():
-    """Test multiple scenarios for the _get_api_settings method of OctoprintUptimePlugin.  # noqa: E501
+    """Test multiple scenarios for the _get_api_settings method of OctoprintUptimePlugin.
 
     This test covers:
     - Default values and debug logging when all settings are missing.
@@ -1402,9 +1419,8 @@ def test_get_api_settings_multiple_cases():
 
 
 def test_fallback_uptime_response_handles_exceptions(monkeypatch):
-    """Test that the _fallback_uptime_response method correctly handles exceptions raised by  # noqa: E501
-    _get_uptime_info,
-    returning a response with 'uptime' set to 'unknown' and
+    """Test that the _fallback_uptime_response method correctly handles exceptions raised
+    by _get_uptime_info, returning a response with 'uptime' set to 'unknown' and
     'uptime_available' set to False.
     """
     p = plugin.OctoprintUptimePlugin()
@@ -1497,8 +1513,8 @@ def test_log_settings_save_data_handles_logger_errors():
 
 
 def test_log_debug_inner_exception():
-    """Test that the _log_debug method handles exceptions raised by the logger's debug method  # noqa: E501
-    without propagating them, specifically when a TypeError is raised internally.
+    """Test that the _log_debug method handles exceptions raised by the logger's debug
+    method without propagating them, specifically when a TypeError is raised internally.
     """
     p = plugin.OctoprintUptimePlugin()
 
@@ -1530,7 +1546,8 @@ def test_log_debug_inner_exception():
 
 
 def test_get_uptime_from_psutil_future_boot(monkeypatch):
-    """Test that _get_uptime_from_psutil returns None when psutil.boot_time() is in the future.  # noqa: E501
+    """Test that _get_uptime_from_psutil returns None when psutil.boot_time() is in the
+    future.
 
     This test uses monkeypatching to simulate a scenario where the system boot time,
     as reported by psutil.boot_time(), is set to a future timestamp. It verifies that
@@ -1563,7 +1580,7 @@ def test_get_uptime_from_psutil_future_boot(monkeypatch):
             ImportError: If the module name is not in the allowed set.
 
         Special Cases:
-            - If 'psutil' is requested, returns the 'fake_ps' object instead of importing.  # noqa: E501
+            - If 'psutil' is requested, returns the 'fake_ps' object instead of importing.
         """
         if name == "psutil":
             return fake_ps
@@ -1579,14 +1596,15 @@ def test_get_uptime_from_psutil_future_boot(monkeypatch):
 
     if p._get_uptime_from_psutil() is not None:
         pytest.fail(
-            "_get_uptime_from_psutil() should return None when boot_time() is in the future"  # noqa: E501
+            "_get_uptime_from_psutil() should return None when boot_time() is in the "
+            "future"
         )
 
 
 def test_get_uptime_from_proc_missing(monkeypatch):
-    """Test that _get_uptime_from_proc returns None when the /proc/uptime file is missing.  # noqa: E501
+    """Test that _get_uptime_from_proc returns None when the /proc/uptime file is missing.
 
-    This test uses monkeypatch to simulate the absence of the /proc/uptime file by making  # noqa: E501
+    This test uses monkeypatch to simulate the absence of the /proc/uptime file by making
     os.path.exists always return False.
     """
     p = plugin.OctoprintUptimePlugin()
@@ -1598,7 +1616,8 @@ def test_get_uptime_from_proc_missing(monkeypatch):
 
 
 def test_get_uptime_info_exception_path():
-    """Test that _get_uptime_info handles exceptions raised by get_uptime_seconds gracefully.  # noqa: E501
+    """Test that _get_uptime_info handles exceptions raised by get_uptime_seconds
+    gracefully.
 
     This test simulates an exception in get_uptime_seconds and verifies that
     _get_uptime_info returns None and the localized "unknown" string as expected.
@@ -1618,9 +1637,9 @@ def test_execute_plugin_source_for_coverage():
     """Test that the plugin source file can be executed directly for coverage purposes,
     and verify that key functions are available and behave as expected after execution.
 
-    This test runs the plugin module as a script to ensure all lines are covered by coverage tools,  # noqa: E501
-    then imports the module to check that the 'format_uptime' function exists and returns the  # noqa: E501
-    correct output for a sample input.
+    This test runs the plugin module as a script to ensure all lines are covered by
+    coverage tools, then imports the module to check that the 'format_uptime' function
+    exists and returns the correct output for a sample input.
     """
 
     runpy.run_path(plugin.__file__, run_name="__main__")
@@ -1633,7 +1652,8 @@ def test_execute_plugin_source_for_coverage():
 
 
 def test_get_settings_defaults_and_on_settings_save(monkeypatch):
-    """Test the `get_settings_defaults` and `on_settings_save` methods of the OctoprintUptimePlugin.  # noqa: E501
+    """Test the `get_settings_defaults` and `on_settings_save` methods of the
+    OctoprintUptimePlugin.
 
     This test verifies that:
     - The default settings returned by `get_settings_defaults` are as expected.
@@ -1663,7 +1683,8 @@ def test_get_settings_defaults_and_on_settings_save(monkeypatch):
         """Simulates a validation function for testing purposes.
 
         Args:
-            _: The input data to be "validated". This argument is not used in the function body.  # noqa: E501
+            _: The input data to be "validated". This argument is not used in the function
+                body.
 
         Side Effects:
             Sets the "validate" key in the 'called' dictionary to True to indicate
@@ -1728,7 +1749,8 @@ def test_icon_only_setting_defaults_and_persistence():
 
 
 def test_reload_plugin_with_gettext_bind_failure(monkeypatch):
-    """Test that reloading the plugin handles a failure in gettext.bindtextdomain gracefully.  # noqa: E501
+    """Test that reloading the plugin handles a failure in gettext.bindtextdomain
+    gracefully.
 
     This test simulates an OSError being raised by gettext.bindtextdomain to ensure that
     the plugin's internationalization fallback logic is triggered correctly. It verifies
@@ -1827,7 +1849,8 @@ def test_reload_plugin_without_permissions_module():
 
 
 def test_reload_plugin_when_octoprint_plugin_import_fails():
-    """Test module fallback classes when octoprint.plugin import raises ModuleNotFoundError."""  # noqa: E501
+    """Test module fallback classes when octoprint.plugin import raises
+    ModuleNotFoundError."""
     original_import_module = importlib.import_module
 
     def fake_import_module(name):
@@ -1861,7 +1884,8 @@ def test_safe_invoke_hook_param_count_zero_calls_hook():
 
 
 def test_invoke_settings_hook_param_count_none_returns_early():
-    """Test _invoke_settings_hook returns early when parameter count cannot be determined."""  # noqa: E501
+    """Test _invoke_settings_hook returns early when parameter count cannot be
+    determined."""
     p = plugin.OctoprintUptimePlugin()
     if hasattr(p, "set_logger"):
         p.set_logger(FakeLogger())
@@ -1946,11 +1970,14 @@ def test_get_octoprint_uptime_info_non_numeric_and_exception(monkeypatch):
 
 
 def make_plugin():
-    """Creates and returns an instance of OctoprintUptimePlugin with mocked settings and logger.  # noqa: E501
+    """Creates and returns an instance of OctoprintUptimePlugin with mocked settings and
+    logger.
 
     The returned plugin instance has:
-    - _settings: a mock Settings object with predefined configuration values and a get method.  # noqa: E501
-    - _logger: a mock Logger object that records debug, info, warning, and exception messages.  # noqa: E501
+    - _settings: a mock Settings object with predefined configuration values and a get
+      method.
+    - _logger: a mock Logger object that records debug, info, warning, and exception
+      messages.
 
     Returns:
         OctoprintUptimePlugin: The plugin instance with mocked dependencies for testing.
@@ -1978,11 +2005,10 @@ def make_plugin():
                 _data (dict): A dictionary containing the following default settings:
                     - "debug" (bool): Enables or disables debug mode
                       (default: False).
-                                        - "show_system_uptime" (bool): Shows or hides system uptime  # noqa: E501
-                                            (default: True).
-                                        - "show_octoprint_uptime" (bool): Shows or hides OctoPrint  # noqa: E501
-                                            uptime
-                                            (default: True).
+                                        - "show_system_uptime" (bool): Shows or hides
+                                            system uptime (default: True).
+                                        - "show_octoprint_uptime" (bool): Shows or hides
+                                            OctoPrint uptime (default: True).
                     - "display_format" (str): Format for display, e.g., "full"
                       (default: "full").
                     - "debug_throttle_seconds" (int): Throttle interval for
@@ -2041,7 +2067,8 @@ def make_plugin():
             self.records.append(("debug", a))
 
         def info(self, *a):
-            """Appends an 'info' record with the provided positional arguments to the records list.  # noqa: E501
+            """Appends an 'info' record with the provided positional arguments to the
+            records list.
 
             Args:
                 *a: Variable length positional arguments to be recorded.
@@ -2057,13 +2084,15 @@ def make_plugin():
             self.records.append(("warn", a))
 
         def exception(self, *a):
-            """Handle an exception event by appending the exception record to the records list.  # noqa: E501
+            """Handle an exception event by appending the exception record to the records
+            list.
 
             Args:
                 *a: Positional arguments representing exception details.
 
             Note:
-                The keyword arguments are accepted for interface compatibility but are not used.  # noqa: E501
+                The keyword arguments are accepted for interface compatibility but are not
+                used.
             """
             self.records.append(("exc", a))
 
@@ -2073,7 +2102,8 @@ def make_plugin():
 
 
 def test_get_uptime_seconds_prefers_proc(monkeypatch):
-    """Test that _get_uptime_seconds() prefers reading uptime from /proc/uptime when available.  # noqa: E501
+    """Test that _get_uptime_seconds() prefers reading uptime from /proc/uptime when
+    available.
 
     This test simulates the presence of /proc/uptime and verifies that the method reads
     the uptime value from it, returning the correct number of seconds and indicating the
@@ -2135,8 +2165,8 @@ def test_validate_and_sanitize_settings_handles_bad_shapes():
 
 
 def test_validate_and_sanitize_settings_sanitizes_values():
-    """Test that _validate_and_sanitize_settings correctly sanitizes invalid or None values  # noqa: E501
-    in the plugin settings, setting 'debug_throttle_seconds' to 60 when None and
+    """Test that _validate_and_sanitize_settings correctly sanitizes invalid or None
+    values in the plugin settings, setting 'debug_throttle_seconds' to 60 when None and
     'poll_interval_seconds' to 5 when given an invalid value.
     """
     p = make_plugin()
@@ -2194,9 +2224,9 @@ def test_safe_update_internal_state_logs_warning_on_failure():
 def test_get_uptime_info_handles_custom_getter():
     """Test that _get_uptime_info uses a custom uptime getter if provided.
 
-    This test replaces the plugin's get_uptime_seconds method with a lambda that returns 42,  # noqa: E501
-    then verifies that _get_uptime_info returns the correct uptime value and updates the
-    _last_uptime_source attribute to "custom".
+    This test replaces the plugin's get_uptime_seconds method with a lambda that returns
+    42, then verifies that _get_uptime_info returns the correct uptime value and updates
+    the _last_uptime_source attribute to "custom".
     """
     p = make_plugin()
     p.get_uptime_seconds = lambda: 42
@@ -2227,8 +2257,8 @@ def test_get_uptime_info_none_returns_unknown():
 
 
 def test_handle_permission_check_aborts_and_handles_abort_exception():
-    """Test that _handle_permission_check returns an error dictionary with a "Forbidden" message  # noqa: E501
-    when permission check fails and _abort_forbidden raises an exception.
+    """Test that _handle_permission_check returns an error dictionary with a "Forbidden"
+    message when permission check fails and _abort_forbidden raises an exception.
     """
     p = make_plugin()
     p._check_permissions = lambda: False
@@ -2248,8 +2278,8 @@ def test_handle_permission_check_aborts_and_handles_abort_exception():
 
 
 def test_handle_permission_check_check_raises_and_abort_fallback():
-    """Test that _handle_permission_check correctly handles exceptions raised by _check_permissions  # noqa: E501
-    by calling _abort_forbidden as a fallback and returning its result.
+    """Test that _handle_permission_check correctly handles exceptions raised by
+    _check_permissions by calling _abort_forbidden as a fallback and returning its result.
     """
     p = make_plugin()
 
@@ -2288,8 +2318,9 @@ def test_abort_forbidden_returns_dict_when_no_flask():
 
 
 def test__get_uptime_seconds_prefers_psutil_branch():
-    """Test that _get_uptime_seconds() prefers the psutil-based method for retrieving uptime  # noqa: E501
-    when both psutil and proc-based methods are available, and returns the correct source and value.  # noqa: E501
+    """Test that _get_uptime_seconds() prefers the psutil-based method for retrieving
+    uptime when both psutil and proc-based methods are available, and returns the correct
+    source and value.
     """
     p = plugin.OctoprintUptimePlugin()
     p._get_uptime_from_proc = lambda: None
@@ -2302,10 +2333,10 @@ def test__get_uptime_seconds_prefers_psutil_branch():
 
 
 def test__log_settings_after_save_handles_info_exceptions():
-    """Test that the _log_settings_after_save method handles exceptions raised by the logger's  # noqa: E501
-    info method.
+    """Test that the _log_settings_after_save method handles exceptions raised by the
+    logger's info method.
 
-    This test replaces the plugin's logger with a custom BadLogger that raises a TypeError  # noqa: E501
+    This test replaces the plugin's logger with a custom BadLogger that raises a TypeError
     when its info method is called.
     It then sets various plugin attributes and calls _log_settings_after_save to verify
     that the method does not crash when the logger fails, ensuring robust exception
@@ -2358,7 +2389,8 @@ def test__log_debug_outer_exception_handled(monkeypatch):
 
 
 def test_on_api_get_returns_early_when_permission_denied():
-    """Test that on_api_get returns early with an error response when permission is denied.  # noqa: E501
+    """Test that on_api_get returns early with an error response when permission is
+    denied.
 
     This test mocks the _handle_permission_check method to simulate a permission denial,
     and asserts that on_api_get returns the expected error dictionary.
@@ -2371,7 +2403,8 @@ def test_on_api_get_returns_early_when_permission_denied():
 
 
 def test__check_permissions_default_true():
-    """Test that the _check_permissions method of OctoprintUptimePlugin returns True by default."""  # noqa: E501
+    """Test that the _check_permissions method of OctoprintUptimePlugin returns True by
+    default."""
     p = plugin.OctoprintUptimePlugin()
     if p._check_permissions() is not True:
         raise AssertionError("Expected _check_permissions() to return True")
@@ -2382,7 +2415,7 @@ def test__get_uptime_info_uses_internal_getter():
     when the public get_uptime_seconds method is not present.
 
     This test ensures that:
-    - The plugin falls back to its internal uptime getter if the external one is missing.  # noqa: E501
+    - The plugin falls back to its internal uptime getter if the external one is missing.
     - The internal getter correctly sets the last uptime source.
     - The returned uptime value and source are as expected.
     """
