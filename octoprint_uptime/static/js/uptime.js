@@ -208,6 +208,12 @@ const NavbarUptimeViewModel = function (parameters = []) {
     }
 
     var pollTimer = 0;
+    /**
+     * Placeholder for the uptime fetcher; replaced by the real implementation below
+     * before the first poll runs.
+     *
+     * @returns {boolean} always false
+     */
     var fetchUptime = function () {
         return false;
     };
