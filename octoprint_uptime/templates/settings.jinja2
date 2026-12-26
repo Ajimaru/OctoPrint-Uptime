@@ -1,3 +1,9 @@
+{# help(text): "?" icon with a help bubble, see static/js/settings_help.js. #}
+{% macro help(text) -%}
+    &nbsp;<span class="octoprint_uptime_help"
+                tabindex="0"
+                role="note">?<span class="octoprint_uptime_help_text">{{ text }}</span></span>
+{%- endmacro %}
 <h2 style="font-size: 26px">
     <img src="{{ url_for('plugin.octoprint_uptime.static', filename='img/uptime_header.svg') }}"
          alt=""
@@ -23,9 +29,8 @@
                     <input id="plugin_uptime_show_system"
                            type="checkbox"
                            data-bind="checked: settings.plugins.octoprint_uptime.show_system_uptime" />
-                    {{ _("Show system uptime in navbar") }}
+                    {{ _("Show system uptime in navbar") }}{{ help(_("When enabled, shows system uptime in the navbar.")) }}
                 </label>
-                <p class="help-block">{{ _("When enabled, shows system uptime in the navbar.") }}</p>
             </div>
         </div>
         <div class="control-group">
@@ -36,9 +41,8 @@
                     <input id="plugin_uptime_show_octoprint"
                            type="checkbox"
                            data-bind="checked: settings.plugins.octoprint_uptime.show_octoprint_uptime" />
-                    {{ _("Show OctoPrint uptime") }}
+                    {{ _("Show OctoPrint uptime") }}{{ help(_("When enabled, shows OctoPrint uptime in the navbar.")) }}
                 </label>
-                <p class="help-block">{{ _("When enabled, shows OctoPrint uptime in the navbar.") }}</p>
             </div>
         </div>
         <div class="control-group">
@@ -49,11 +53,8 @@
                     <input id="plugin_uptime_icon_only"
                            type="checkbox"
                            data-bind="checked: settings.plugins.octoprint_uptime.icon_only, enable: settings.plugins.octoprint_uptime.show_system_uptime() || settings.plugins.octoprint_uptime.show_octoprint_uptime()" />
-                    {{ _("Show only the uptime icon in the navbar") }}
+                    {{ _("Show only the uptime icon in the navbar") }}{{ help(_("When enabled, hides the uptime text in the navbar to save space; the times stay visible in the tooltip.")) }}
                 </label>
-                <p class="help-block">
-                    {{ _("When enabled, hides the uptime text in the navbar to save space; the times stay visible in the tooltip.") }}
-                </p>
             </div>
         </div>
         <div class="control-group">
@@ -64,14 +65,12 @@
                     <input id="plugin_uptime_compact"
                            type="checkbox"
                            data-bind="checked: settings.plugins.octoprint_uptime.compact_display, enable: settings.plugins.octoprint_uptime.show_system_uptime() && settings.plugins.octoprint_uptime.show_octoprint_uptime() && !settings.plugins.octoprint_uptime.icon_only()" />
-                    {{ _("Toggle between system and OctoPrint uptime in the navbar") }}
+                    {{ _("Toggle between system and OctoPrint uptime in the navbar") }}{{ help(_("When enabled, alternates system and OctoPrint uptime to save navbar space.")) }}
                 </label>
-                <p class="help-block">{{ _("When enabled, alternates system and OctoPrint uptime to save navbar space.") }}</p>
             </div>
         </div>
         <div class="control-group">
-            <label class="control-label"
-                   for="plugin_uptime_compact_interval">{{ _("Compact Toggle Interval (s)") }}</label>
+            <label class="control-label" for="plugin_uptime_compact_interval">{{ _("Compact Toggle Interval (s)") }}{{ help(_("Switch interval in compact mode (5-60 s).")) }}</label>
             <div class="controls">
                 <input id="plugin_uptime_compact_interval"
                        type="number"
@@ -79,12 +78,10 @@
                        min="5"
                        max="60"
                        data-bind="value: settings.plugins.octoprint_uptime.compact_toggle_interval_seconds, enable: settings.plugins.octoprint_uptime.compact_display() && settings.plugins.octoprint_uptime.show_system_uptime() && settings.plugins.octoprint_uptime.show_octoprint_uptime() && !settings.plugins.octoprint_uptime.icon_only()" />
-                <p class="help-block">{{ _("Switch interval in compact mode (5-60 s).") }}</p>
             </div>
         </div>
         <div class="control-group">
-            <label class="control-label"
-                   for="plugin_uptime_format">{{ _("Display format") }}</label>
+            <label class="control-label" for="plugin_uptime_format">{{ _("Display format") }}{{ help(_("Choose uptime format for the navbar.")) }}</label>
             <div class="controls">
                 <select id="plugin_uptime_format"
                         data-bind="value: settings.plugins.octoprint_uptime.display_format"
@@ -95,12 +92,10 @@
                     <option value="d">{{ _("D (days only)") }}</option>
                     <option value="short">{{ _("Short (legacy, same as D + H)") }}</option>
                 </select>
-                <p class="help-block">{{ _("Choose uptime format for the navbar.") }}</p>
             </div>
         </div>
         <div class="control-group">
-            <label class="control-label"
-                   for="plugin_uptime_poll_interval">{{ _("Polling interval (s)") }}</label>
+            <label class="control-label" for="plugin_uptime_poll_interval">{{ _("Polling interval (s)") }}{{ help(_("API poll interval for navbar updates (default: 5 s).")) }}</label>
             <div class="controls">
                 <input id="plugin_uptime_poll_interval"
                        type="number"
@@ -108,7 +103,6 @@
                        min="1"
                        max="120"
                        data-bind="value: settings.plugins.octoprint_uptime.poll_interval_seconds" />
-                <p class="help-block">{{ _("API poll interval for navbar updates (default: 5 s).") }}</p>
             </div>
         </div>
         <div class="control-group">
@@ -119,14 +113,12 @@
                     <input id="plugin_uptime_debug"
                            type="checkbox"
                            data-bind="checked: settings.plugins.octoprint_uptime.debug" />
-                    {{ _("Enable debug logging (throttled)") }}
+                    {{ _("Enable debug logging (throttled)") }}{{ help(_("When enabled, writes throttled debug logs.")) }}
                 </label>
-                <p class="help-block">{{ _("When enabled, writes throttled debug logs.") }}</p>
             </div>
         </div>
         <div class="control-group">
-            <label class="control-label"
-                   for="plugin_uptime_throttle">{{ _("Debug throttle (s)") }}</label>
+            <label class="control-label" for="plugin_uptime_throttle">{{ _("Debug throttle (s)") }}{{ help(_("Minimum interval between debug log entries (s).")) }}</label>
             <div class="controls">
                 <input id="plugin_uptime_throttle"
                        type="number"
@@ -134,7 +126,6 @@
                        min="1"
                        max="120"
                        data-bind="value: settings.plugins.octoprint_uptime.debug_throttle_seconds" />
-                <p class="help-block">{{ _("Minimum interval between debug log entries (s).") }}</p>
             </div>
         </div>
     </fieldset>

@@ -245,7 +245,10 @@ class OctoprintUptimePlugin(
         Returns:
             Dictionary mapping asset types to file lists.
         """
-        return {"js": ["js/uptime.js"]}
+        return {
+            "js": ["js/uptime.js", "js/settings_help.js"],
+            "css": ["css/settings_help.css"],
+        }
 
     def get_template_configs(self) -> list[dict[str, Any]]:
         """Return template configurations for the navbar and settings panes.

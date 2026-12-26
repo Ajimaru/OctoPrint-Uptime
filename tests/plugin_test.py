@@ -818,7 +818,10 @@ def test_module_simple_methods_and_uptime_seconds_none(monkeypatch):
     info = p.get_update_information()
     if "octoprint_uptime" not in info:
         pytest.fail('"octoprint_uptime" not in update information')
-    if p.get_assets() != {"js": ["js/uptime.js"]}:
+    if p.get_assets() != {
+        "js": ["js/uptime.js", "js/settings_help.js"],
+        "css": ["css/settings_help.css"],
+    }:
         pytest.fail("get_assets() did not return expected value")
     tcs = p.get_template_configs()
     if not any(isinstance(x, dict) for x in tcs):
