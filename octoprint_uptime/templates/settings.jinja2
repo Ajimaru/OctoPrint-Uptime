@@ -21,6 +21,7 @@
              data-note="{{ _('Uptime could not be determined on this system.') |e }}"
              style="display:none;
                     margin-bottom:10px"></div>
+        <h5 class="octoprint_uptime_section">{{ _("Navbar") }}</h5>
         <div class="control-group">
             <label class="control-label"
                    for="plugin_uptime_show_system">{{ _("System Uptime:") }}</label>
@@ -58,6 +59,21 @@
             </div>
         </div>
         <div class="control-group">
+            <label class="control-label" for="plugin_uptime_format">{{ _("Display format") }}{{ help(_("Choose uptime format for the navbar.")) }}</label>
+            <div class="controls">
+                <select id="plugin_uptime_format"
+                        data-bind="value: settings.plugins.octoprint_uptime.display_format"
+                        class="span3">
+                    <option value="full">{{ _("D + H + M + S (days + hours + minutes + seconds)") }}</option>
+                    <option value="dhm">{{ _("D + H + M (days + hours + minutes)") }}</option>
+                    <option value="dh">{{ _("D + H (days + hours)") }}</option>
+                    <option value="d">{{ _("D (days only)") }}</option>
+                    <option value="short">{{ _("Short (legacy, same as D + H)") }}</option>
+                </select>
+            </div>
+        </div>
+        <h5 class="octoprint_uptime_section">{{ _("Compact Display") }}</h5>
+        <div class="control-group">
             <label class="control-label"
                    for="plugin_uptime_compact">{{ _("Compact Display") }}</label>
             <div class="controls">
@@ -80,20 +96,7 @@
                        data-bind="value: settings.plugins.octoprint_uptime.compact_toggle_interval_seconds, enable: settings.plugins.octoprint_uptime.compact_display() && settings.plugins.octoprint_uptime.show_system_uptime() && settings.plugins.octoprint_uptime.show_octoprint_uptime() && !settings.plugins.octoprint_uptime.icon_only()" />
             </div>
         </div>
-        <div class="control-group">
-            <label class="control-label" for="plugin_uptime_format">{{ _("Display format") }}{{ help(_("Choose uptime format for the navbar.")) }}</label>
-            <div class="controls">
-                <select id="plugin_uptime_format"
-                        data-bind="value: settings.plugins.octoprint_uptime.display_format"
-                        class="span3">
-                    <option value="full">{{ _("D + H + M + S (days + hours + minutes + seconds)") }}</option>
-                    <option value="dhm">{{ _("D + H + M (days + hours + minutes)") }}</option>
-                    <option value="dh">{{ _("D + H (days + hours)") }}</option>
-                    <option value="d">{{ _("D (days only)") }}</option>
-                    <option value="short">{{ _("Short (legacy, same as D + H)") }}</option>
-                </select>
-            </div>
-        </div>
+        <h5 class="octoprint_uptime_section">{{ _("Advanced") }}</h5>
         <div class="control-group">
             <label class="control-label" for="plugin_uptime_poll_interval">{{ _("Polling interval (s)") }}{{ help(_("API poll interval for navbar updates (default: 5 s).")) }}</label>
             <div class="controls">
