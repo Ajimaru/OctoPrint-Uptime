@@ -44,6 +44,7 @@ CI runs the tests on OctoPrint 1.x and 2.x with every supported Python version (
 | `octoprint_uptime/plugin.py`            | Plugin class, uptime sources, formatting helpers, settings validation, simple API.     |
 | `octoprint_uptime/__init__.py`          | Package entry point; re-exports the plugin class and the `format_uptime*` helpers.      |
 | `octoprint_uptime/static/js/uptime.js`  | Navbar view model: polling, formatting choice, compact toggle, tooltip, save validation. |
+| `octoprint_uptime/static/js/settings_help.js` | The "?" icons with help texts in the settings (`help()` macro in the template).          |
 | `octoprint_uptime/templates/`           | Navbar anchor and settings dialog.                                                      |
 | `tests/plugin_test.py`                  | pytest suite; OctoPrint and Flask are mocked where needed.                              |
 | `translations/`                         | Babel catalogs.                                                                         |

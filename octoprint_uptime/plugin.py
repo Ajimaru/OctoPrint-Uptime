@@ -245,7 +245,10 @@ class OctoprintUptimePlugin(
         Returns:
             Dictionary mapping asset types to file lists.
         """
-        return {"js": ["js/uptime.js"]}
+        return {
+            "js": ["js/uptime.js", "js/settings_help.js"],
+            "css": ["css/settings_help.css"],
+        }
 
     def get_template_configs(self) -> list[dict[str, Any]]:
         """Return template configurations for the navbar and settings panes.
@@ -279,6 +282,14 @@ class OctoprintUptimePlugin(
                 "custom_bindings": False,
             },
         ]
+
+    def get_template_vars(self) -> dict[str, Any]:
+        """Expose the plugin version to the settings header.
+
+        Returns:
+            Template variables; OctoPrint prefixes them with ``plugin_<id>_``.
+        """
+        return {"version": self._plugin_version}
 
     def is_template_autoescaped(self) -> bool:
         """Indicate that the plugin's templates are autoescaped.
