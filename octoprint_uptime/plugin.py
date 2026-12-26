@@ -280,6 +280,14 @@ class OctoprintUptimePlugin(
             },
         ]
 
+    def get_template_vars(self) -> dict[str, Any]:
+        """Expose the plugin version to the settings header.
+
+        Returns:
+            Template variables; OctoPrint prefixes them with ``plugin_<id>_``.
+        """
+        return {"version": self._plugin_version}
+
     def is_template_autoescaped(self) -> bool:
         """Indicate that the plugin's templates are autoescaped.
 

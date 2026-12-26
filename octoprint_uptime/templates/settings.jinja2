@@ -1,6 +1,15 @@
+<h2 style="font-size: 26px">
+    <img src="{{ url_for('plugin.octoprint_uptime.static', filename='img/uptime_header.svg') }}"
+         alt=""
+         style="width: auto;
+                height: 32px;
+                vertical-align: calc(0.36em - 16px)">
+    Uptime
+    <small style="font-size: 12px">{{ _("Version") }}: {{ plugin_octoprint_uptime_version }}</small>
+</h2>
+<hr>
 <div id="settings_plugin_octoprint_uptime" class="form-horizontal">
     <fieldset>
-        <legend>{{ _("Uptime") }}</legend>
         <p>{{ _("Display both system and OctoPrint uptime in the navbar, with optional compact toggling.") }}</p>
         <div id="uptime_note_container"
              data-note="{{ _('Uptime could not be determined on this system.') |e }}"

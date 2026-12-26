@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 08:48+0100\n"
+"POT-Creation-Date: 2026-12-26 11:13+0100\n"
 "PO-Revision-Date: 2026-01-19 21:32+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -18,207 +18,210 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: octoprint_uptime/plugin.py:258 octoprint_uptime/plugin.py:276
-#: octoprint_uptime/templates/settings.jinja2:3
+#: octoprint_uptime/plugin.py:259 octoprint_uptime/plugin.py:277
 msgid "Uptime"
 msgstr "Uptime"
 
-#: octoprint_uptime/plugin.py:645 octoprint_uptime/plugin.py:686
-#: octoprint_uptime/plugin.py:720 octoprint_uptime/plugin.py:844
+#: octoprint_uptime/plugin.py:654 octoprint_uptime/plugin.py:695
+#: octoprint_uptime/plugin.py:729 octoprint_uptime/plugin.py:853
 msgid "unknown"
 msgstr ""
 
-#: octoprint_uptime/plugin.py:651 octoprint_uptime/plugin.py:667
-#: octoprint_uptime/plugin.py:739 octoprint_uptime/templates/settings.jinja2:6
+#: octoprint_uptime/plugin.py:660 octoprint_uptime/plugin.py:676
+#: octoprint_uptime/plugin.py:748 octoprint_uptime/templates/settings.jinja2:15
 msgid "Uptime could not be determined on this system."
 msgstr ""
 
-#: octoprint_uptime/plugin.py:711
+#: octoprint_uptime/plugin.py:720
 #, python-format
 msgid "Uptime API requested, result=%s"
 msgstr ""
 
-#: octoprint_uptime/plugin.py:757 octoprint_uptime/plugin.py:766
-#: octoprint_uptime/plugin.py:788
+#: octoprint_uptime/plugin.py:766 octoprint_uptime/plugin.py:775
+#: octoprint_uptime/plugin.py:797
 msgid "Forbidden"
 msgstr ""
 
-#: octoprint_uptime/plugin.py:816
+#: octoprint_uptime/plugin.py:825
 msgid "Error computing uptime"
 msgstr ""
 
-#: octoprint_uptime/plugin.py:858
+#: octoprint_uptime/plugin.py:867
 msgid "Error computing OctoPrint uptime"
 msgstr ""
 
-#: octoprint_uptime/static/js/uptime.js:279
-#: octoprint_uptime/static/js/uptime.js:543
+#: octoprint_uptime/static/js/uptime.js:284
+#: octoprint_uptime/static/js/uptime.js:548
 msgid "Uptime:"
 msgstr "Uptime:"
 
-#: octoprint_uptime/static/js/uptime.js:280
-#: octoprint_uptime/static/js/uptime.js:544
+#: octoprint_uptime/static/js/uptime.js:285
+#: octoprint_uptime/static/js/uptime.js:549
 msgid "System"
 msgstr ""
 
-#: octoprint_uptime/static/js/uptime.js:281
-#: octoprint_uptime/static/js/uptime.js:545
+#: octoprint_uptime/static/js/uptime.js:286
+#: octoprint_uptime/static/js/uptime.js:550
 msgid "OctoPrint"
 msgstr ""
 
-#: octoprint_uptime/static/js/uptime.js:375
+#: octoprint_uptime/static/js/uptime.js:380
 msgid "System Started:"
 msgstr ""
 
-#: octoprint_uptime/static/js/uptime.js:385
+#: octoprint_uptime/static/js/uptime.js:390
 msgid "OctoPrint Started:"
 msgstr ""
 
-#: octoprint_uptime/static/js/uptime.js:516
+#: octoprint_uptime/static/js/uptime.js:521
 msgid "Unavailable"
 msgstr ""
 
-#: octoprint_uptime/static/js/uptime.js:755
+#: octoprint_uptime/static/js/uptime.js:760
 msgid "Unable to read compact toggle interval setting."
 msgstr ""
 
-#: octoprint_uptime/static/js/uptime.js:761
+#: octoprint_uptime/static/js/uptime.js:766
 msgid "Compact toggle interval must be an integer between 5 and 60 seconds."
 msgstr ""
 
-#: octoprint_uptime/static/js/uptime.js:778
+#: octoprint_uptime/static/js/uptime.js:783
 msgid "Unable to read debug throttle setting."
 msgstr ""
 
-#: octoprint_uptime/static/js/uptime.js:784
+#: octoprint_uptime/static/js/uptime.js:789
 msgid "Debug throttle must be an integer between 1 and 120 seconds."
 msgstr ""
 
-#: octoprint_uptime/static/js/uptime.js:801
+#: octoprint_uptime/static/js/uptime.js:806
 msgid "Unable to read polling interval setting."
 msgstr ""
 
-#: octoprint_uptime/static/js/uptime.js:807
+#: octoprint_uptime/static/js/uptime.js:812
 msgid "Polling interval must be an integer between 1 and 120 seconds."
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:4
+#: octoprint_uptime/templates/settings.jinja2:8
+msgid "Version"
+msgstr "Version"
+
+#: octoprint_uptime/templates/settings.jinja2:13
 msgid ""
 "Display both system and OctoPrint uptime in the navbar, with optional "
 "compact toggling."
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:11
+#: octoprint_uptime/templates/settings.jinja2:20
 msgid "System Uptime:"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:17
+#: octoprint_uptime/templates/settings.jinja2:26
 msgid "Show system uptime in navbar"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:19
+#: octoprint_uptime/templates/settings.jinja2:28
 msgid "When enabled, shows system uptime in the navbar."
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:24
+#: octoprint_uptime/templates/settings.jinja2:33
 msgid "OctoPrint Uptime:"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:30
+#: octoprint_uptime/templates/settings.jinja2:39
 msgid "Show OctoPrint uptime"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:32
+#: octoprint_uptime/templates/settings.jinja2:41
 msgid "When enabled, shows OctoPrint uptime in the navbar."
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:37
+#: octoprint_uptime/templates/settings.jinja2:46
 msgid "Icon Only"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:43
+#: octoprint_uptime/templates/settings.jinja2:52
 msgid "Show only the uptime icon in the navbar"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:46
+#: octoprint_uptime/templates/settings.jinja2:55
 msgid ""
 "When enabled, hides the uptime text in the navbar to save space; the "
 "times stay visible in the tooltip."
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:52
+#: octoprint_uptime/templates/settings.jinja2:61
 msgid "Compact Display"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:58
+#: octoprint_uptime/templates/settings.jinja2:67
 msgid "Toggle between system and OctoPrint uptime in the navbar"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:60
+#: octoprint_uptime/templates/settings.jinja2:69
 msgid "When enabled, alternates system and OctoPrint uptime to save navbar space."
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:65
+#: octoprint_uptime/templates/settings.jinja2:74
 msgid "Compact Toggle Interval (s)"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:73
+#: octoprint_uptime/templates/settings.jinja2:82
 msgid "Switch interval in compact mode (5-60 s)."
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:78
+#: octoprint_uptime/templates/settings.jinja2:87
 msgid "Display format"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:83
+#: octoprint_uptime/templates/settings.jinja2:92
 msgid "D + H + M + S (days + hours + minutes + seconds)"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:84
+#: octoprint_uptime/templates/settings.jinja2:93
 msgid "D + H + M (days + hours + minutes)"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:85
+#: octoprint_uptime/templates/settings.jinja2:94
 msgid "D + H (days + hours)"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:86
+#: octoprint_uptime/templates/settings.jinja2:95
 msgid "D (days only)"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:87
+#: octoprint_uptime/templates/settings.jinja2:96
 msgid "Short (legacy, same as D + H)"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:89
+#: octoprint_uptime/templates/settings.jinja2:98
 msgid "Choose uptime format for the navbar."
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:94
+#: octoprint_uptime/templates/settings.jinja2:103
 msgid "Polling interval (s)"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:102
+#: octoprint_uptime/templates/settings.jinja2:111
 msgid "API poll interval for navbar updates (default: 5 s)."
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:107
+#: octoprint_uptime/templates/settings.jinja2:116
 msgid "Debug"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:113
+#: octoprint_uptime/templates/settings.jinja2:122
 msgid "Enable debug logging (throttled)"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:115
+#: octoprint_uptime/templates/settings.jinja2:124
 msgid "When enabled, writes throttled debug logs."
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:120
+#: octoprint_uptime/templates/settings.jinja2:129
 msgid "Debug throttle (s)"
 msgstr ""
 
-#: octoprint_uptime/templates/settings.jinja2:128
+#: octoprint_uptime/templates/settings.jinja2:137
 msgid "Minimum interval between debug log entries (s)."
 msgstr ""
 
